@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ryze Hub Ultra Max</title>
+<title>Ryze Hub Super Ultra Pro Max</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{--bg:#f4f5f9;--card:#fff;--tx:#14161f;--mu:#6b7180;--ac:#6c4cf5;--ok:#17a34a;--er:#dc2626;--bd:#e3e5ee;color-scheme:light}
@@ -12,6 +12,7 @@ body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-app
 main{max-width:560px;margin:0 auto;padding:14px}
 h1{font-size:20px;margin:4px 0 12px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .pill{font-size:11px;font-weight:800;padding:3px 9px;border-radius:999px;background:rgba(139,115,255,.16);color:var(--ac)}
+.pill.live{background:rgba(23,163,74,.18);color:var(--ok)}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
 .row:last-child{border:0}.row span:first-child{color:var(--mu)}.row b{text-align:right;word-break:break-all}
@@ -38,639 +39,680 @@ pre{white-space:pre-wrap;word-break:break-word;font:12px/1.5 ui-monospace,SFMono
 <body>
 <main>
 <section id="v-login" class="hide">
-  <h1>📱 Ryze Hub <span class="pill">ULTRA MAX</span></h1>
-  <div class="card">
-    <div id="l1">
-      <div class="mu">Your 11-digit Ryze number (e.g. 014xxxxxxxx)</div>
-      <input id="ph" type="tel" inputmode="numeric" placeholder="014xxxxxxxx">
-      <button id="bSend">Send OTP</button>
-    </div>
-    <div id="l2" class="hide">
-      <div class="mu" id="otpNote"></div>
-      <input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP code">
-      <button id="bVer">Verify &amp; Login</button>
-      <button class="s" id="bBack">Change number</button>
-    </div>
-  </div>
-  <div class="card mu">Synced with Terix Ryze bot rule discovery, components scan, streak rules, and multi-round loop runner.</div>
-  <button class="s" onclick="go('settings')">⚙️ Settings</button>
+<h1>📱 Ryze Hub <span class="pill">SUPER ULTRA PRO MAX</span></h1>
+<div class="card">
+<div id="l1">
+<div class="mu">Your 11-digit Ryze number (e.g. 014xxxxxxxx)</div>
+<input id="ph" type="tel" inputmode="numeric" placeholder="014xxxxxxxx">
+<button id="bSend">Send OTP</button>
+</div>
+<div id="l2" class="hide">
+<div class="mu" id="otpNote"></div>
+<input id="otp" type="text" inputmode="numeric" maxlength="6" placeholder="OTP code">
+<button id="bVer">Verify &amp; Login</button>
+<button class="s" id="bBack">Change number</button>
+</div>
+</div>
+<div class="card mu">Unlimited continuous loop runner, rule discovery, components scan, streak rules, and coin store.</div>
+<button class="s" onclick="go('settings')">⚙️ Settings</button>
 </section>
 
 <section id="v-home" class="hide">
-  <h1>📊 Balance &amp; Usage <span class="pill">2.20.0</span></h1>
-  <div class="card">
-    <div class="mu">Ryze Coins</div>
-    <div class="big" id="hCoins">—</div>
-    <div class="mu" id="hSlab"></div>
-  </div>
-  <div class="card" id="hInfo"></div>
-  <button id="bRef">🔄 Refresh Balance</button>
+<h1>📊 Balance &amp; Usage <span class="pill">2.20.0</span></h1>
+<div class="card">
+<div class="mu">Ryze Coins</div>
+<div class="big" id="hCoins">—</div>
+<div class="mu" id="hSlab"></div>
+</div>
+<div class="card" id="hInfo"></div>
+<button id="bRef">🔄 Refresh Balance</button>
 </section>
 
 <section id="v-claim" class="hide">
-  <h1>🎁 Daily Rewards &amp; Spins <span class="pill">ULTRA MAX</span></h1>
-  <div class="card">
-    <div class="row"><span>Streak</span><b id="cStreak">0 days</b></div>
-    <div class="row"><span>Earned via this page</span><b id="cTotal">0</b></div>
-    <div class="row"><span>Last claim</span><b id="cLast">—</b></div>
-  </div>
+<h1>🎁 Daily Rewards &amp; Spins <span class="pill" id="loopPill">PRO MAX ∞</span></h1>
+<div class="card">
+<div class="row"><span>Streak</span><b id="cStreak">0 days</b></div>
+<div class="row"><span>Earned via this page</span><b id="cTotal">0</b></div>
+<div class="row"><span>Last claim</span><b id="cLast">—</b></div>
+<div class="row"><span>Loop status</span><b id="lStat">Idle (Runs until Stop)</b></div>
+</div>
 
-  <div class="card">
-    <div class="row">
-      <span>Force reward flow even if spinsLeft=0</span>
-      <input id="fForce" type="checkbox">
-    </div>
-    <div class="row">
-      <span>Continue loop even if 0 coins gained</span>
-      <input id="fKeep" type="checkbox" checked>
-    </div>
-    <div class="row">
-      <span>Auto-stop on repeated HTTP 500</span>
-      <input id="fStop500" type="checkbox" checked>
-    </div>
-    <div class="row">
-      <span>Verbose debug logs</span>
-      <input id="fDbg" type="checkbox" checked>
-    </div>
-    <div class="two" style="margin-top:8px">
-      <div>
-        <div class="mu">Loop rounds (1–100)</div>
-        <input id="nClaim" type="number" min="1" max="100" value="10" inputmode="numeric">
-      </div>
-      <div>
-        <div class="mu">Delay per round (ms)</div>
-        <input id="dMs" type="number" min="250" max="10000" step="100" value="900" inputmode="numeric">
-      </div>
-    </div>
-    <button id="bClaim">🎁 Single Full Claim</button>
-    <div class="two">
-      <button id="bClaimLoop" class="s">⚡ Run Loop ×N</button>
-      <button id="bStop" class="d" disabled>⏹ Stop Loop</button>
-    </div>
-  </div>
+<div class="card">
+<div class="row">
+<span>Force reward flow even if spinsLeft=0</span>
+<input id="fForce" type="checkbox">
+</div>
+<div class="row">
+<span>Continue loop even if 0 coins gained</span>
+<input id="fKeep" type="checkbox" checked>
+</div>
+<div class="row">
+<span>Auto-stop on repeated HTTP 500</span>
+<input id="fStop500" type="checkbox" checked>
+</div>
+<div class="row">
+<span>Verbose debug logs</span>
+<input id="fDbg" type="checkbox" checked>
+</div>
+<div class="two" style="margin-top:8px">
+<div>
+<div class="mu">Optional cap (0 = ∞)</div>
+<input id="nClaim" type="number" min="0" max="100000" value="0" inputmode="numeric">
+</div>
+<div>
+<div class="mu">Delay per round (ms)</div>
+<input id="dMs" type="number" min="250" max="30000" step="100" value="900" inputmode="numeric">
+</div>
+</div>
+<button id="bClaim">🎁 Single Full Claim</button>
+<div class="two">
+<button id="bClaimLoop" class="ok">⚡ Run Loop ∞</button>
+<button id="bStop" class="d" disabled>⏹ Stop Loop</button>
+</div>
+</div>
 
-  <div class="card">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
-      <b>Live Execution Log</b>
-      <button class="s" id="bClearLog" style="width:auto;padding:5px 10px;margin:0;font-size:12px">Clear</button>
-    </div>
-    <pre id="cLog">Ready. Scans check-in, components, streak rules, all spin rules &amp; campaigns.</pre>
-  </div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<b>Live Execution Log</b>
+<button class="s" id="bClearLog" style="width:auto;padding:5px 10px;margin:0;font-size:12px">Clear</button>
+</div>
+<pre id="cLog">Ready. Loop runs continuously until you press Stop Loop.</pre>
+</div>
 </section>
 
 <section id="v-store" class="hide">
-  <h1>🛒 Coin Store</h1>
-  <div class="card mu" id="sBal"></div>
-  <div class="card row">
-    <span>Quantity per tap</span>
-    <select id="qty" style="width:auto;min-width:90px">
-      <option>1</option><option>2</option><option>5</option><option>10</option><option>20</option>
-    </select>
-  </div>
-  <div id="sList"></div>
+<h1>🛒 Coin Store</h1>
+<div class="card mu" id="sBal"></div>
+<div class="card row">
+<span>Quantity per tap</span>
+<select id="qty" style="width:auto;min-width:90px">
+<option>1</option><option>2</option><option>5</option><option>10</option><option>20</option>
+</select>
+</div>
+<div id="sList"></div>
 </section>
 
 <section id="v-settings" class="hide">
-  <h1>⚙️ Settings</h1>
-  <div class="card">
-    <div class="mu">Gamize API key</div>
-    <input id="gk" type="text" placeholder="GAMIZE API key">
-    <div class="mu">CORS proxy prefix</div>
-    <input id="px" type="url" placeholder="https://your-worker.workers.dev/?url=">
-    <div class="two">
-      <button id="bSave">Save settings</button>
-      <button id="bTest" class="s">🔌 Test connection</button>
-    </div>
-  </div>
-  <div class="card">
-    <div class="row"><span>Auto-claim when page opens</span><input id="aOn" type="checkbox"></div>
-    <div class="row"><span>Claim after (BST)</span><input id="aT" type="time" style="width:auto"></div>
-    <div class="mu">Runs once per day when opened after the set BST time.</div>
-  </div>
-  <div class="card">
-    <b>Cloudflare Worker Proxy Code</b>
-    <pre id="wk" style="background:var(--bg);padding:10px;border-radius:10px;margin:8px 0;max-height:150px">const OK={"ryzeapi.ryze.live":"Ryze-release/android/2.20.0","api.gamize.com":"okhttp/4.12.0"};
+<h1>⚙️ Settings</h1>
+<div class="card">
+<div class="mu">Gamize API key</div>
+<input id="gk" type="text" placeholder="GAMIZE API key">
+<div class="mu">CORS proxy prefix</div>
+<input id="px" type="url" placeholder="https://your-worker.workers.dev/?url=">
+<div class="two">
+<button id="bSave">Save settings</button>
+<button id="bTest" class="s">🔌 Test connection</button>
+</div>
+</div>
+<div class="card">
+<div class="row"><span>Auto-claim when page opens</span><input id="aOn" type="checkbox"></div>
+<div class="row"><span>Claim after (BST)</span><input id="aT" type="time" style="width:auto"></div>
+<div class="mu">Runs once per day when opened after the set BST time.</div>
+</div>
+<div class="card">
+<b>Cloudflare Worker Proxy Code</b>
+<pre id="wk" style="background:var(--bg);padding:10px;border-radius:10px;margin:8px 0;max-height:150px">const OK={"ryzeapi.ryze.live":"Ryze-release/android/2.20.0","api.gamize.com":"okhttp/4.12.0"};
 const cors=(h,q)=>{h.set("Access-Control-Allow-Origin","*");h.set("Access-Control-Allow-Methods","*");h.set("Access-Control-Allow-Headers",q.headers.get("Access-Control-Request-Headers")||"*");return h};
 export default{async fetch(q){
- if(q.method==="OPTIONS")return new Response(null,{headers:cors(new Headers(),q)});
- const u=new URL(new URL(q.url).searchParams.get("url"));
- if(!OK[u.hostname])return new Response("blocked",{status:403});
- const h=new Headers(q.headers);h.delete("origin");h.delete("referer");h.set("User-Agent",OK[u.hostname]);
- const r=await fetch(u,{method:q.method,headers:h,body:["GET","HEAD"].includes(q.method)?null:q.body});
- return new Response(r.body,{status:r.status,headers:cors(new Headers(r.headers),q)})}};</pre>
-    <button class="s" id="bCopy">Copy worker code</button>
-  </div>
-  <button class="d" id="bOut">🚪 Logout</button>
+if(q.method==="OPTIONS")return new Response(null,{headers:cors(new Headers(),q)});
+const u=new URL(new URL(q.url).searchParams.get("url"));
+if(!OK[u.hostname])return new Response("blocked",{status:403});
+const h=new Headers(q.headers);h.delete("origin");h.delete("referer");h.set("User-Agent",OK[u.hostname]);
+const r=await fetch(u,{method:q.method,headers:h,body:["GET","HEAD"].includes(q.method)?null:q.body});
+return new Response(r.body,{status:r.status,headers:cors(new Headers(r.headers),q)})}};</pre>
+<button class="s" id="bCopy">Copy worker code</button>
+</div>
+<button class="d" id="bOut">🚪 Logout</button>
 </section>
 </main>
 
 <nav id="nav" class="hide">
-  <a data-v="home"><i>📊</i>Balance</a>
-  <a data-v="claim"><i>🎁</i>Claim</a>
-  <a data-v="store"><i>🛒</i>Store</a>
-  <a data-v="settings"><i>⚙️</i>Settings</a>
+<a data-v="home"><i>📊</i>Balance</a>
+<a data-v="claim"><i>🎁</i>Claim</a>
+<a data-v="store"><i>🛒</i>Store</a>
+<a data-v="settings"><i>⚙️</i>Settings</a>
 </nav>
 <div id="toast"></div>
 
 <script>
 const BASE="https://ryzeapi.ryze.live",GAM="https://api.gamize.com";
 const DEF_CFG={
-  gamize:"JpNaECzAU8kM454GEyVd",
-  proxy:"https://ryze-bot-proxy.jayedhasansadik5550.workers.dev/?url=",
-  autoOn:false,
-  autoT:"00:02",
-  forceSpin:false,
-  keepLoop:true,
-  stopOn500:true,
-  debug:true
+gamize:"",
+proxy:"",
+autoOn:false,
+autoT:"00:02",
+forceSpin:false,
+keepLoop:true,
+stopOn500:true,
+debug:true
 };
 const $=id=>document.getElementById(id);
 const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 let S=ld("ryze_s",{}),C={...DEF_CFG,...ld("ryze_c",{})};
 const save=()=>sv("ryze_s",S),saveC=()=>sv("ryze_c",C);
-const bst=()=>new Date(Date.now()+new Date().getTimezoneOffset()*6e4+6*36e5);
+const bst=()=>new Date(Date.now()+6*36e5);
 const today=()=>bst().toISOString().slice(0,10);
-const int=v=>{v=parseInt(parseFloat(v));return isNaN(v)?0:v};
-const num=v=>{v=parseFloat(v);return isNaN(v)?0:v};
-const nm=m=>{let c=String(m||"").replace(/\D/g,"");if(c.startsWith("880"))return c;if(c.startsWith("01"))return"88"+c;if(c.startsWith("1")&&c.length==10)return"880"+c;return c};
+const toInt=v=>{const n=parseInt(parseFloat(v),10);return Number.isNaN(n)?0:n};
+const toNum=v=>{const n=parseFloat(v);return Number.isNaN(n)?0:n};
+const nm=m=>{let c=String(m||"").replace(/\D/g,"");if(c.startsWith("880"))return c;if(c.startsWith("01"))return"88"+c;if(c.startsWith("1")&&c.length===10)return"880"+c;return c};
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2800)}
 const px=u=>C.proxy?C.proxy+encodeURIComponent(u):u;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let stopFlag=false;
+let stopFlag=false,loopRunning=false;
 
 async function http(method,url,{headers={},params,body}={}){
-  if(params)url+="?"+new URLSearchParams(params);
-  try{
-    const r=await fetch(px(url),{method,headers,body:body?JSON.stringify(body):undefined});
-    let d;try{d=await r.json()}catch(e){d={}}
-    if(typeof d!=="object"||!d||Array.isArray(d))d={data:d};
-    d._http=r.status;
-    if(r.status==401&&!d.status)d.status="error",d.error={code:"AUTH_1002"};
-    else if(r.status>=400&&!["failed","error"].includes(d.status))d.status="error",d.message=d.message||"HTTP "+r.status;
-    return d;
-  }catch(e){return{status:"error",message:"Network/CORS blocked: "+e.message,_net:1,_http:0}}
+if(params)url+="?"+new URLSearchParams(params);
+try{
+const r=await fetch(px(url),{method,headers,body:body?JSON.stringify(body):undefined});
+let d;try{d=await r.json()}catch(e){d={}}
+if(typeof d!=="object"||!d||Array.isArray(d))d={data:d};
+d._http=r.status;
+if(r.status===401&&!d.status){d.status="error";d.error={code:"AUTH_1002"}}
+else if(r.status>=400&&!["failed","error"].includes(d.status)){d.status="error";d.message=d.message||("HTTP "+r.status)}
+return d;
+}catch(e){return{status:"error",message:"Network/CORS blocked: "+e.message,_net:1,_http:0}}
 }
 function rh(auth=true){
-  if(!S.device)S.device=crypto.randomUUID(),save();
-  const h={
-    "Accept":"application/json",
-    "Content-Type":"application/json",
-    "Accept-Language":"en",
-    "X-Platform-Name":"android",
-    "X-Version-Code":"220000",
-    "X-Country-Code":"88",
-    "X-Device-Id":S.device
-  };
-  if(S.msisdn)h["X-Msisdn"]=h["X-user-id"]=nm(S.msisdn);
-  if(auth&&S.access)h.Authorization="Bearer "+S.access;
-  return h;
+if(!S.device){S.device=crypto.randomUUID();save()}
+const h={
+"Accept":"application/json",
+"Content-Type":"application/json",
+"Accept-Language":"en",
+"X-Platform-Name":"android",
+"X-Version-Code":"220000",
+"X-Country-Code":"88",
+"X-Device-Id":S.device
+};
+if(S.msisdn)h["X-Msisdn"]=h["X-user-id"]=nm(S.msisdn);
+if(auth&&S.access)h.Authorization="Bearer "+S.access;
+return h;
 }
-const authErr=r=>{if(!r||!["failed","error"].includes(r.status))return false;const e=r.error;if(e&&typeof e=="object"&&["AUTH_1001","AUTH_1002","AUTH_1003","AUTH_1004"].includes(String(e.code||"").toUpperCase()))return true;return/token invalid|invalid token|token expired|expired token|unauthorized|logged out|session not found/i.test((r.message||"")+" "+JSON.stringify(r.error||""))};
+const authErr=r=>{
+if(!r||!["failed","error"].includes(r.status))return false;
+const e=r.error;
+if(e&&typeof e==="object"&&["AUTH_1001","AUTH_1002","AUTH_1003","AUTH_1004"].includes(String(e.code||"").toUpperCase()))return true;
+return /token invalid|invalid token|token expired|expired token|unauthorized|logged out|session not found/i.test((r.message||"")+" "+JSON.stringify(r.error||""));
+};
 async function refresh(){
-  if(!S.refresh)return false;
-  const r=await http("POST",BASE+"/api/v1/auth/token/refresh",{headers:rh(false),body:{msisdn:nm(S.msisdn),refresh_token:S.refresh,refreshToken:S.refresh,isLogoutFromAll:false}});
-  const d=r.data||{};
-  if(r.status=="success"&&d.access_token){S.access=d.access_token;S.refresh=d.refresh_token||S.refresh;S.exp=d.expires_at;save();return true}
-  return false;
+if(!S.refresh)return false;
+const r=await http("POST",BASE+"/api/v1/auth/token/refresh",{headers:rh(false),body:{msisdn:nm(S.msisdn),refresh_token:S.refresh,refreshToken:S.refresh,isLogoutFromAll:false}});
+const d=r.data||{};
+if(r.status==="success"&&d.access_token){S.access=d.access_token;S.refresh=d.refresh_token||S.refresh;S.exp=d.expires_at;save();return true}
+return false;
 }
 async function api(method,path,body,params){
-  let r=await http(method,BASE+path,{headers:rh(),body,params});
-  if(authErr(r)&&await refresh())r=await http(method,BASE+path,{headers:rh(),body,params});
-  if(authErr(r)){r._expired=1}
-  return r;
+let r=await http(method,BASE+path,{headers:rh(),body,params});
+if(authErr(r)&&await refresh())r=await http(method,BASE+path,{headers:rh(),body,params});
+if(authErr(r))r._expired=1;
+return r;
 }
-function expired(){toast("Session expired — please log in again");S.access=S.refresh=null;save();go("login")}
+function expired(){stopFlag=true;toast("Session expired — please log in again");S.access=S.refresh=null;save();go("login")}
 
 function go(v){
-  if(!S.access&&v!="settings")v="login";
-  ["login","home","claim","store","settings"].forEach(x=>$("v-"+x).classList.toggle("hide",x!=v));
-  $("nav").classList.toggle("hide",!S.access);
-  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));
-  if(v=="home")loadHome();
-  if(v=="claim"){paintClaim();paintClaimOpts()}
-  if(v=="store")loadStore();
-  if(v=="settings")paintSet();
-  scrollTo(0,0);
+if(!S.access&&v!=="settings")v="login";
+["login","home","claim","store","settings"].forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));
+$("nav").classList.toggle("hide",!S.access);
+document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v===v));
+if(v==="home")loadHome();
+if(v==="claim"){paintClaim();paintClaimOpts()}
+if(v==="store")loadStore();
+if(v==="settings")paintSet();
+scrollTo(0,0);
 }
-document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>go(a.dataset.v));
+document.querySelectorAll("nav a").forEach(a=>{a.onclick=()=>go(a.dataset.v)});
 
 let pendingPh="";
 async function sendOtp(){
-  const ph=nm($("ph").value);if(ph.length<13)return toast("Enter a valid number");
-  S.msisdn=ph;$("bSend").disabled=true;
-  const r=await http("POST",BASE+"/api/v1/auth/send-otp",{headers:rh(false),body:{msisdn:ph,country_code:"88"}});
-  $("bSend").disabled=false;
-  const t=(r.data||{}).otp_token;
-  if(r.status=="success"&&t){S.otpTok=t;save();pendingPh=ph;$("l1").classList.add("hide");$("l2").classList.remove("hide");$("otpNote").textContent="OTP sent to "+ph;}
-  else toast(r.message||"Failed to send OTP");
+const ph=nm($("ph").value);if(ph.length<13)return toast("Enter a valid number");
+S.msisdn=ph;$("bSend").disabled=true;
+const r=await http("POST",BASE+"/api/v1/auth/send-otp",{headers:rh(false),body:{msisdn:ph,country_code:"88"}});
+$("bSend").disabled=false;
+const t=(r.data||{}).otp_token;
+if(r.status==="success"&&t){S.otpTok=t;save();pendingPh=ph;$("l1").classList.add("hide");$("l2").classList.remove("hide");$("otpNote").textContent="OTP sent to "+ph}
+else toast(r.message||"Failed to send OTP");
 }
 $("bSend").onclick=sendOtp;
 $("bBack").onclick=()=>{$("l2").classList.add("hide");$("l1").classList.remove("hide")};
 $("bVer").onclick=async()=>{
-  const o=$("otp").value.trim();if(!/^\d{4,6}$/.test(o))return toast("Enter the 4–6 digit OTP");
-  $("bVer").disabled=true;
-  const r=await http("POST",BASE+"/api/v1/auth/otp-login",{headers:rh(false),body:{msisdn:pendingPh,country_code:"88",otp:o,otp_token:S.otpTok}});
-  $("bVer").disabled=false;
-  const d=r.data||{};
-  if(r.status=="success"&&d.access_token){S.access=d.access_token;S.refresh=d.refresh_token;S.exp=d.expires_at;S.msisdn=pendingPh;S.otpTok=null;save();toast("Logged in ✅");go("home")}
-  else toast(r.message||"Invalid OTP");
+const o=$("otp").value.trim();if(!/^\d{4,6}$/.test(o))return toast("Enter the 4–6 digit OTP");
+$("bVer").disabled=true;
+const r=await http("POST",BASE+"/api/v1/auth/otp-login",{headers:rh(false),body:{msisdn:pendingPh,country_code:"88",otp:o,otp_token:S.otpTok}});
+$("bVer").disabled=false;
+const d=r.data||{};
+if(r.status==="success"&&d.access_token){S.access=d.access_token;S.refresh=d.refresh_token;S.exp=d.expires_at;S.msisdn=pendingPh;S.otpTok=null;save();toast("Logged in ✅");go("home")}
+else toast(r.message||"Invalid OTP");
 };
 
 const row=(a,b)=>`<div class="row"><span>${a}</span><b>${b}</b></div>`;
 const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 async function loadHome(){
-  $("hInfo").innerHTML="Loading…";
-  const [me,ly]=await Promise.all([api("GET","/api/v1/me"),api("GET","/api/v1/loyalty/profile")]);
-  if(me._expired||ly._expired)return expired();
-  const md=me.data||{},p=md.profile||{},bi=md.balance_info||{},rb=bi.remaining_balance||{};
-  const mb=num(rb.data_balance),data=mb>=1024?`${mb.toFixed(1)} MB (${(mb/1024).toFixed(2)} GB)`:`${mb.toFixed(1)} MB`;
-  const ld_=ly.data||{};
-  if(ly.status=="success"&&ld_.available_point!=null){S.coins=int(ld_.available_point);S.slab=ld_.slab||"Silver";save()}
-  $("hCoins").textContent=(S.coins||0).toLocaleString();$("hSlab").textContent=S.slab||"";
-  const exp=bi.expire_date||bi.expiry_date||p.expire_date||p.expiry_date||"";
-  $("hInfo").innerHTML=
-    row("SIM",esc(S.msisdn)+" · "+esc(p.package_name||"Ryze Prepaid"))+
-    row("Main balance",num(rb.mobile_balance).toFixed(2)+" BDT")+
-    row("Internet",data)+
-    row("Voice",int(rb.voice_balance)+" min")+
-    row("SMS",int(rb.sms_balance))+
-    (exp?row("Validity",esc(exp)):"")+
-    (me.status!="success"?row("Note",esc(me.message||"Could not load /me")):"");
+$("hInfo").innerHTML="Loading…";
+const [me,ly]=await Promise.all([api("GET","/api/v1/me"),api("GET","/api/v1/loyalty/profile")]);
+if(me._expired||ly._expired)return expired();
+const md=me.data||{},p=md.profile||{},bi=md.balance_info||{},rb=bi.remaining_balance||{};
+const mb=toNum(rb.data_balance),data=mb>=1024?`${mb.toFixed(1)} MB (${(mb/1024).toFixed(2)} GB)`:`${mb.toFixed(1)} MB`;
+const ld_=ly.data||{};
+if(ly.status==="success"&&ld_.available_point!=null){S.coins=toInt(ld_.available_point);S.slab=ld_.slab||"Silver";save()}
+$("hCoins").textContent=(S.coins||0).toLocaleString();$("hSlab").textContent=S.slab||"";
+const exp=bi.expire_date||bi.expiry_date||p.expire_date||p.expiry_date||"";
+$("hInfo").innerHTML=
+row("SIM",esc(S.msisdn)+" · "+esc(p.package_name||"Ryze Prepaid"))+
+row("Main balance",toNum(rb.mobile_balance).toFixed(2)+" BDT")+
+row("Internet",data)+
+row("Voice",toInt(rb.voice_balance)+" min")+
+row("SMS",toInt(rb.sms_balance))+
+(exp?row("Validity",esc(exp)):"")+
+(me.status!=="success"?row("Note",esc(me.message||"Could not load /me")):"");
 }
 $("bRef").onclick=loadHome;
 
 function paintClaim(){
-  $("cStreak").textContent=(C.streak||0)+" days";
-  $("cTotal").textContent=(C.total||0).toLocaleString();
-  $("cLast").textContent=C.lastDate||"—";
+$("cStreak").textContent=(C.streak||0)+" days";
+$("cTotal").textContent=(C.total||0).toLocaleString();
+$("cLast").textContent=C.lastDate||"—";
+}
+function setLoopUI(running,text){
+loopRunning=running;
+$("bClaimLoop").disabled=running;
+$("bClaim").disabled=running;
+$("bStop").disabled=!running;
+$("loopPill").textContent=running?"RUNNING ∞":"PRO MAX ∞";
+$("loopPill").classList.toggle("live",running);
+if(text)$("lStat").textContent=text;
 }
 function paintClaimOpts(){
-  $("fForce").checked=!!C.forceSpin;
-  $("fKeep").checked=C.keepLoop!==false;
-  $("fStop500").checked=C.stopOn500!==false;
-  $("fDbg").checked=C.debug!==false;
+$("fForce").checked=!!C.forceSpin;
+$("fKeep").checked=C.keepLoop!==false;
+$("fStop500").checked=C.stopOn500!==false;
+$("fDbg").checked=C.debug!==false;
 }
 function syncClaimOpts(){
-  C.forceSpin=$("fForce").checked;
-  C.keepLoop=$("fKeep").checked;
-  C.stopOn500=$("fStop500").checked;
-  C.debug=$("fDbg").checked;
-  saveC();
+C.forceSpin=$("fForce").checked;
+C.keepLoop=$("fKeep").checked;
+C.stopOn500=$("fStop500").checked;
+C.debug=$("fDbg").checked;
+saveC();
 }
 $("fForce").onchange=$("fKeep").onchange=$("fStop500").onchange=$("fDbg").onchange=syncClaimOpts;
 
 async function gam(path,method,tok,params,body){
-  if(!C.gamize)return{error:"Gamize API key not set (Settings)"};
-  const h={"Content-Type":"application/json","Accept":"application/json","X-Gamification-API-Key":C.gamize,"X-Gamification-Identifier-Key":String(tok)};
-  const r=await http(method,GAM+path,{headers:h,params,body});
-  if(r.status=="error"&&r.message)r.error=r.error||r.message;
-  return r;
+if(!C.gamize)return{error:"Gamize API key not set (Settings)"};
+const h={"Content-Type":"application/json","Accept":"application/json","X-Gamification-API-Key":C.gamize,"X-Gamification-Identifier-Key":String(tok)};
+const r=await http(method,GAM+path,{headers:h,params,body});
+if(r.status==="error"&&r.message)r.error=r.error||r.message;
+return r;
 }
 
 async function doClaim(log){
-  let gained=0,hadErr=false,errs=[],camp=false,hit500=false;
-  const before=int(S.coins);
-  const force=!!C.forceSpin;
-  const dbg=C.debug!==false;
+let gained=0,hadErr=false,errs=[],hit500=false,hit429=false;
+const before=toInt(S.coins);
+const force=!!C.forceSpin;
+const dbg=C.debug!==false;
 
-  const ck=await api("GET","/api/v1/campaigns/daily-checkin-gamification");
-  if(ck._expired)return{expired:1};
-  const cd=ck.data||{};
-  if(ck.status=="success"&&cd){
-    const dd=cd.daily_checkin_gamification_data||cd;
-    log(`📅 Check-in: ${int(dd.current_checkin_count)}/${int(dd.target_checkin_count)||7}`);
-  }else{
-    hadErr=true;errs.push("checkin: "+(ck.message||"failed"));
-    if(dbg)log("⚠️ Check-in err: "+(ck.message||"failed"));
-  }
+const ck=await api("GET","/api/v1/campaigns/daily-checkin-gamification");
+if(ck._expired)return{expired:1};
+if(ck._http>=500)hit500=true;
+if(ck._http===429)hit429=true;
+const cd=ck.data||{};
+if(ck.status==="success"&&cd){
+const dd=cd.daily_checkin_gamification_data||cd;
+log(`📅 Check-in: ${toInt(dd.current_checkin_count)}/${toInt(dd.target_checkin_count)||7}`);
+}else{
+hadErr=true;errs.push("checkin: "+(ck.message||"failed"));
+if(dbg)log("⚠️ Check-in err: "+(ck.message||"failed"));
+}
 
-  const tr=await api("GET","/api/v1/tps/partner-tokens/onmobile-gamification");
-  if(tr._expired)return{expired:1};
-  const tok=tr.status=="success"?(tr.data||{}).token:null;
+const tr=await api("GET","/api/v1/tps/partner-tokens/onmobile-gamification");
+if(tr._expired)return{expired:1};
+if(tr._http>=500)hit500=true;
+if(tr._http===429)hit429=true;
+const tok=tr.status==="success"?(tr.data||{}).token:null;
 
-  const spinRules=["Slot150K","Jackpot15K","Pool","spin_wheel","ryze_spin_wheel","daily_spin","Slot7","5Star","Slot250K","Spin250K","Spin150K","Spin7","Scratch15k","New5Star"];
-  const streakRules=["daily_streak","ryze_daily_streak","daily_checkin"];
+const spinRules=["Slot150K","Jackpot15K","Pool","spin_wheel","ryze_spin_wheel","daily_spin","Slot7","5Star","Slot250K","Spin250K","Spin150K","Spin7","Scratch15k","New5Star"];
+const streakRules=["daily_streak","ryze_daily_streak","daily_checkin"];
 
-  for(const k of["daily_games_data","gamecard_data","game_card_data","milestone_game_data"]){
-    const g=cd[k];
-    if(g&&g.rule_name&&!spinRules.includes(g.rule_name))spinRules.push(g.rule_name);
-  }
+for(const k of["daily_games_data","gamecard_data","game_card_data","milestone_game_data"]){
+const g=cd[k];
+if(g&&g.rule_name&&!spinRules.includes(g.rule_name))spinRules.push(g.rule_name);
+}
 
-  const comp=await api("GET","/api/v1/components/gamification");
-  if(comp.status=="success"&&comp.data&&Array.isArray(comp.data.components)){
-    for(const item of comp.data.components){
-      const ds=item.daily_streak_gamification_data;
-      if(ds&&ds.rule_name&&!streakRules.includes(ds.rule_name))streakRules.push(ds.rule_name);
-      const mg=item.mini_games_data;
-      if(mg&&Array.isArray(mg.items)){
-        for(const g of mg.items){
-          if(g&&g.rule_name&&!spinRules.includes(g.rule_name))spinRules.push(g.rule_name);
-        }
-      }
-    }
-  }
+const comp=await api("GET","/api/v1/components/gamification");
+if(comp._http>=500)hit500=true;
+if(comp._http===429)hit429=true;
+if(comp.status==="success"&&comp.data&&Array.isArray(comp.data.components)){
+for(const item of comp.data.components){
+const ds=item.daily_streak_gamification_data;
+if(ds&&ds.rule_name&&!streakRules.includes(ds.rule_name))streakRules.push(ds.rule_name);
+const mg=item.mini_games_data;
+if(mg&&Array.isArray(mg.items)){
+for(const g of mg.items){
+if(g&&g.rule_name&&!spinRules.includes(g.rule_name))spinRules.push(g.rule_name);
+}
+}
+}
+}
 
-  if(!tok){
-    hadErr=true;errs.push("partner token: "+(tr.message||"missing"));
-    log("⚠️ Gamification partner token not found");
-  }else{
-    for(const sRule of [...new Set(streakRules)]){
-      if(stopFlag)break;
-      const st=await gam("/GamificationUserService/reward/get/daily/streak/reward","GET",tok,{ruleName:sRule,rewardWon:"true",lang:"en"});
-      if(st._http>=500)hit500=true;
-      if(!st.error){
-        const s=String(st.status||"").toLowerCase(),m=st.message||st.status||"";
-        if(!["failed","failure","error"].includes(s)&&(st.rewardWon||st.isRewarded||/success/i.test(m))){
-          const c=int(st.coins||st.points);gained+=c;
-          log(`🔥 Streak (${sRule}): +${c.toLocaleString()}`);
-        }else if(dbg&&m&&String(m).toLowerCase()!="none"){
-          log(`ℹ️ Streak (${sRule}): ${m}`);
-        }
-      }else if(dbg){
-        log(`ℹ️ Streak (${sRule}) err: ${st.error}`);
-      }
-    }
+if(!tok){
+hadErr=true;errs.push("partner token: "+(tr.message||"missing"));
+log("⚠️ Gamification partner token not found");
+}else{
+for(const sRule of [...new Set(streakRules)]){
+if(stopFlag)break;
+const st=await gam("/GamificationUserService/reward/get/daily/streak/reward","GET",tok,{ruleName:sRule,rewardWon:"true",lang:"en"});
+if(st._http>=500)hit500=true;
+if(st._http===429)hit429=true;
+if(!st.error){
+const s=String(st.status||"").toLowerCase(),m=st.message||st.status||"";
+if(!["failed","failure","error"].includes(s)&&(st.rewardWon||st.isRewarded||/success/i.test(m))){
+const c=toInt(st.coins||st.points);gained+=c;
+log(`🔥 Streak (${sRule}): +${c.toLocaleString()}`);
+}else if(dbg&&m&&String(m).toLowerCase()!=="none"){
+log(`ℹ️ Streak (${sRule}): ${m}`);
+}
+}else if(dbg){
+log(`ℹ️ Streak (${sRule}) err: ${st.error}`);
+}
+}
 
-    for(const rule of spinRules){
-      if(stopFlag||(hit500&&C.stopOn500))break;
-      const rr=await gam("/GamificationUserService/reward/get/rule/reward","GET",tok,{ruleName:rule,lang:"en"});
-      if(rr._http>=500)hit500=true;
-      if(rr.error||!rr.widget){
-        if(dbg)log(`• ${rule}: ${rr.error||"no widget"}`);
-        continue;
-      }
-      const w=rr.widget||{};
-      const sp=w.spinWheel||w.games||{};
-      const spinsLeft=int(w.noOfSpinsLeft||sp.noOfSpinsLeft);
-      const rc=int(sp.coins||sp.pointsWon);
-      if(!force&&(!w.display||spinsLeft<=0)){
-        if(dbg)log(`• ${rule}: spinsLeft=${spinsLeft}, display=${!!w.display}`);
-        continue;
-      }
-      if(!force&&rc<=0&&!w.spinWheel){
-        if(dbg)log(`• ${rule}: no prize coins`);
-        continue;
-      }
+for(const rule of spinRules){
+if(stopFlag||(hit500&&C.stopOn500))break;
+const rr=await gam("/GamificationUserService/reward/get/rule/reward","GET",tok,{ruleName:rule,lang:"en"});
+if(rr._http>=500)hit500=true;
+if(rr._http===429)hit429=true;
+if(rr.error||!rr.widget){
+if(dbg)log(`• ${rule}: ${rr.error||"no widget"}`);
+continue;
+}
+const w=rr.widget||{};
+const sp=w.spinWheel||w.games||{};
+const spinsLeft=toInt(w.noOfSpinsLeft||sp.noOfSpinsLeft);
+const rc=toInt(sp.coins||sp.pointsWon);
+if(!force&&(!w.display||spinsLeft<=0)){
+if(dbg)log(`• ${rule}: spinsLeft=${spinsLeft}, display=${!!w.display}`);
+continue;
+}
+if(!force&&rc<=0&&!w.spinWheel){
+if(dbg)log(`• ${rule}: no prize coins`);
+continue;
+}
 
-      const tid=String(sp.id||"");
-      const defRuleId="150".includes(rule)?"6a5efc186c0b0300011f04a1":rule;
-      const rid=String(sp.ruleId||defRuleId);
-      const oid=String(sp.offerId||"");
-      const ty=sp.type==null?2:sp.type;
+const tid=String(sp.id||"");
+const defRuleId=String(rule).includes("150")?"6a5efc186c0b0300011f04a1":rule;
+const rid=String(sp.ruleId||defRuleId);
+const oid=String(sp.offerId||"");
+const ty=sp.type==null?2:sp.type;
 
-      const dp=await gam("/GamificationUserService/usertransaction/activity/displayed","POST",tok,null,{templateId:tid,ruleId:rid,offerId:oid,type:ty,sessionId:w.sessionId||""});
-      if(dp._http>=500)hit500=true;
-      const aid=String((dp.UserTransaction||{}).id||dp.id||"");
-      if(dp.error||!aid){
-        hadErr=true;errs.push(rule+" displayed: "+(dp.error||"no id"));
-        if(dbg)log(`⚠️ ${rule} displayed: ${dp.error||"no id"}`);
-        continue;
-      }
+const dp=await gam("/GamificationUserService/usertransaction/activity/displayed","POST",tok,null,{templateId:tid,ruleId:rid,offerId:oid,type:ty,sessionId:w.sessionId||""});
+if(dp._http>=500)hit500=true;
+if(dp._http===429)hit429=true;
+const aid=String((dp.UserTransaction||{}).id||dp.id||"");
+if(dp.error||!aid){
+hadErr=true;errs.push(rule+" displayed: "+(dp.error||"no id"));
+if(dbg)log(`⚠️ ${rule} displayed: ${dp.error||"no id"}`);
+continue;
+}
 
-      const pl=await gam("/GamificationUserService/usertransaction/activity/played","POST",tok,null,{id:aid,templateId:tid,ruleId:rid,offerId:oid,type:ty});
-      if(pl._http>=500)hit500=true;
-      if(pl.error){
-        hadErr=true;errs.push(rule+" played: "+pl.error);
-        if(dbg)log(`⚠️ ${rule} played: ${pl.error}`);
-        continue;
-      }
+const pl=await gam("/GamificationUserService/usertransaction/activity/played","POST",tok,null,{id:aid,templateId:tid,ruleId:rid,offerId:oid,type:ty});
+if(pl._http>=500)hit500=true;
+if(pl._http===429)hit429=true;
+if(pl.error){
+hadErr=true;errs.push(rule+" played: "+pl.error);
+if(dbg)log(`⚠️ ${rule} played: ${pl.error}`);
+continue;
+}
 
-      const wn=await gam("/GamificationUserService/usertransaction/activity/rewardwon","POST",tok,null,{
-        id:aid,offerId:oid,orgId:String(sp.orgId||"214"),ruleId:rid,templateId:tid,type:ty,
-        text:sp.winingText||"win",winStatus:sp.winStatus==null?true:sp.winStatus,
-        rewardType:sp.rewardType==null?3:sp.rewardType,voucherCode:sp.voucher||"",
-        coins:rc,points:int(sp.pointsWon||sp.points),result:sp.result||0
-      });
-      if(wn._http>=500)hit500=true;
-      const ws=String(wn.status||"").toLowerCase();
-      const m=wn.message||wn.status||(wn.winStatus?"Success":"");
-      if(!wn.error&&!["failed","failure","error"].includes(ws)){
-        const wonAmt=int(wn.coins||rc);
-        if(wn.winStatus||/success/i.test(m))gained+=wonAmt;
-        log(`🎡 ${rule}: ${m||"OK"} (+${wonAmt.toLocaleString()})`);
-      }else{
-        hadErr=true;errs.push(rule+" rewardwon: "+(wn.error||m||ws));
-        if(dbg)log(`⚠️ ${rule} rewardwon: ${wn.error||m||ws}`);
-      }
-      await sleep(450);
-    }
-  }
+const wn=await gam("/GamificationUserService/usertransaction/activity/rewardwon","POST",tok,null,{
+id:aid,offerId:oid,orgId:String(sp.orgId||"214"),ruleId:rid,templateId:tid,type:ty,
+text:sp.winingText||"win",winStatus:sp.winStatus==null?true:sp.winStatus,
+rewardType:sp.rewardType==null?3:sp.rewardType,voucherCode:sp.voucher||"",
+coins:rc,points:toInt(sp.pointsWon||sp.points),result:sp.result||0
+});
+if(wn._http>=500)hit500=true;
+if(wn._http===429)hit429=true;
+const ws=String(wn.status||"").toLowerCase();
+const m=wn.message||wn.status||(wn.winStatus?"Success":"");
+if(!wn.error&&!["failed","failure","error"].includes(ws)){
+const wonAmt=toInt(wn.coins||rc);
+if(wn.winStatus||/success/i.test(m))gained+=wonAmt;
+log(`🎡 ${rule}: ${m||"OK"} (+${wonAmt.toLocaleString()})`);
+}else{
+hadErr=true;errs.push(rule+" rewardwon: "+(wn.error||m||ws));
+if(dbg)log(`⚠️ ${rule} rewardwon: ${wn.error||m||ws}`);
+}
+await sleep(450);
+}
+}
 
-  for(const mod of["refer-and-earn","rne-milestone"]){
-    if(stopFlag)break;
-    const tc=await api("GET","/api/v1/campaigns/targeted-campaigns/modality/"+mod);
-    const td=tc.data||{};
-    const list=td.campaigns||td.milestones||[];
-    if(tc.status=="success"&&Array.isArray(list)){
-      for(const c of list){
-        if(!c||num(c.progress)<100)continue;
-        const payload={campaign_code:c.campaign_code,reward_code:c.reward_code||"coin",msisdn:nm(S.msisdn),product_code:c.product_code,product_id:c.product_id,slab_id:c.slab_id};
-        Object.keys(payload).forEach(k=>payload[k]==null&&delete payload[k]);
-        const cl=await api("POST","/api/v1/campaigns/targeted-campaigns/reward/claim?modality="+mod,payload);
-        if(cl.status=="success"){
-          camp=true;
-          const cc=int((cl.data||{}).coins||c.reward_amount||c.coins);
-          gained+=cc;
-          log(`🎁 Campaign ${c.campaign_code}: claimed (+${cc.toLocaleString()})`);
-        }
-      }
-    }
-  }
+for(const mod of["refer-and-earn","rne-milestone"]){
+if(stopFlag)break;
+const tc=await api("GET","/api/v1/campaigns/targeted-campaigns/modality/"+mod);
+if(tc._http>=500)hit500=true;
+if(tc._http===429)hit429=true;
+const td=tc.data||{};
+const list=td.campaigns||td.milestones||[];
+if(tc.status==="success"&&Array.isArray(list)){
+for(const c of list){
+if(!c||toNum(c.progress)<100)continue;
+const payload={campaign_code:c.campaign_code,reward_code:c.reward_code||"coin",msisdn:nm(S.msisdn),product_code:c.product_code,product_id:c.product_id,slab_id:c.slab_id};
+Object.keys(payload).forEach(k=>{if(payload[k]==null)delete payload[k]});
+const cl=await api("POST","/api/v1/campaigns/targeted-campaigns/reward/claim?modality="+mod,payload);
+if(cl.status==="success"){
+const cc=toInt((cl.data||{}).coins||c.reward_amount||c.coins);
+gained+=cc;
+log(`🎁 Campaign ${c.campaign_code}: claimed (+${cc.toLocaleString()})`);
+}
+}
+}
+}
 
-  const ly=await api("GET","/api/v1/loyalty/profile");
-  if(ly._expired)return{expired:1};
-  let now=before+gained;
-  if(ly.status=="success"&&ly.data&&ly.data.available_point!=null){
-    now=int(ly.data.available_point);
-    S.slab=ly.data.slab||S.slab;
-    if(now>before){
-      const diff=now-before;
-      if(diff>gained)gained=diff;
-    }
-  }
-  return{gained,now,hadErr,errs,hit500};
+const ly=await api("GET","/api/v1/loyalty/profile");
+if(ly._expired)return{expired:1};
+if(ly._http>=500)hit500=true;
+if(ly._http===429)hit429=true;
+let now=before+gained;
+if(ly.status==="success"&&ly.data&&ly.data.available_point!=null){
+now=toInt(ly.data.available_point);
+S.slab=ly.data.slab||S.slab;
+if(now>before){
+const diff=now-before;
+if(diff>gained)gained=diff;
+}
+}
+return{gained,now,hadErr,errs,hit500,hit429};
 }
 
 async function runClaim(logFn,{quietZero=false}={}){
-  const r=await doClaim(logFn);
-  if(r.expired)return expired(),null;
-  const t=today(),y=new Date(bst()-864e5).toISOString().slice(0,10);
-  if(r.gained>0){
-    if(C.lastDate!=t)C.streak=C.lastDate==y?(C.streak||0)+1:1;
-    C.lastDate=t;
-    C.total=(C.total||0)+r.gained;
-  }
-  S.coins=r.now;
-  saveC();save();
-  if(r.gained>0){
-    logFn(`🎉 Gained +${r.gained.toLocaleString()} | 💰 Bal: ${r.now.toLocaleString()}`);
-  }else if(r.hadErr&&r.errs.length){
-    logFn(`⚠️ Info: ${r.errs[0]} | 💰 Bal: ${r.now.toLocaleString()}`);
-  }else if(!quietZero){
-    logFn(`✅ No new coins credited. | 💰 Bal: ${r.now.toLocaleString()}`);
-  }
-  return r;
+const r=await doClaim(logFn);
+if(r.expired){expired();return null}
+const t=today(),y=new Date(bst().getTime()-864e5).toISOString().slice(0,10);
+if(r.gained>0){
+if(C.lastDate!==t)C.streak=C.lastDate===y?(C.streak||0)+1:1;
+C.lastDate=t;
+C.total=(C.total||0)+r.gained;
+}
+S.coins=r.now;
+saveC();save();
+if(r.gained>0){
+logFn(`🎉 Gained +${r.gained.toLocaleString()} | 💰 Bal: ${r.now.toLocaleString()}`);
+}else if(r.hadErr&&r.errs.length){
+logFn(`⚠️ Info: ${r.errs[0]} | 💰 Bal: ${r.now.toLocaleString()}`);
+}else if(!quietZero){
+logFn(`✅ No new coins credited. | 💰 Bal: ${r.now.toLocaleString()}`);
+}
+return r;
 }
 
 $("bClaim").onclick=async()=>{
-  syncClaimOpts();stopFlag=false;
-  const b=$("bClaim"),el=$("cLog");
-  b.disabled=$("bClaimLoop").disabled=true;
-  el.textContent="⏳ Running single full claim…\n";
-  await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight});
-  b.disabled=$("bClaimLoop").disabled=false;
-  paintClaim();
+if(loopRunning)return;
+syncClaimOpts();stopFlag=false;
+const el=$("cLog");
+setLoopUI(true,"Single Claim Running…");
+el.textContent="⏳ Running single full claim…\n";
+await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight});
+paintClaim();
+setLoopUI(false,"Idle (Runs until Stop)");
 };
 
 $("bClaimLoop").onclick=async()=>{
-  syncClaimOpts();stopFlag=false;
-  const n=Math.min(100,Math.max(1,int($("nClaim").value)||10));
-  const delay=Math.min(10000,Math.max(250,int($("dMs").value)||900));
-  const keepZero=!!C.keepLoop;
-  const bLoop=$("bClaimLoop"),bSingle=$("bClaim"),bStop=$("bStop"),el=$("cLog");
+if(loopRunning)return;
+syncClaimOpts();stopFlag=false;
+const cap=Math.max(0,toInt($("nClaim").value));
+const delay=Math.min(30000,Math.max(250,toInt($("dMs").value)||900));
+const keepZero=!!C.keepLoop;
+const el=$("cLog");
 
-  bLoop.disabled=bSingle.disabled=true;
-  bStop.disabled=false;
-  el.textContent=`⚡ Starting loop (${n} rounds, ${delay}ms, force=${!!C.forceSpin}, stop500=${!!C.stopOn500})…\n`;
+setLoopUI(true,"Running ∞ (Tap Stop to end)");
+el.textContent=`⚡ Starting UNLIMITED loop (${cap>0?"cap "+cap:"∞ rounds"}, ${delay}ms, force=${!!C.forceSpin}, stop500=${!!C.stopOn500})…\n`;
 
-  let sum=0,ok=0,zeroStreak=0;
-  for(let i=1;i<=n;i++){
-    if(stopFlag){el.textContent+="\n⏹ Stopped by user.\n";break}
-    el.textContent+=`\n━ Round ${i}/${n} ━\n`;
-    const r=await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight},{quietZero:true});
-    if(!r)break;
-    const g=int(r.gained);
-    sum+=g;
-    if(!r.hadErr||g>0)ok++;
-    if(r.hit500&&C.stopOn500){
-      el.textContent+="🛑 Stopped: Gamize/Ryze server returned HTTP 500.\n";
-      break;
-    }
-    if(g===0){
-      zeroStreak++;
-      el.textContent+=`• Round ${i}: +0 coins (Bal: ${int(r.now).toLocaleString()})\n`;
-      if(!keepZero&&zeroStreak>=3){
-        el.textContent+="🛑 Stopped early: 3 consecutive 0-coin rounds.\n";
-        break;
-      }
-    }else{
-      zeroStreak=0;
-    }
-    paintClaim();
-    if(i<n&&!stopFlag)await sleep(delay);
-  }
-  el.textContent+=`\n══ Done: ${ok}/${n} rounds OK | Total gained: +${sum.toLocaleString()} coins ══\n`;
-  el.scrollTop=el.scrollHeight;
-  bStop.disabled=true;
-  bLoop.disabled=bSingle.disabled=false;
+let sum=0,ok=0,round=0,err500Streak=0;
+while(!stopFlag){
+round++;
+if(cap>0&&round>cap){el.textContent+=`\n🏁 Reached optional cap (${cap} rounds).\n`;break}
+$("lStat").textContent=`Round #${round} | +${sum.toLocaleString()} gained`;
+el.textContent+=`\n━ Round #${round} (∞) ━\n`;
+const r=await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight},{quietZero:true});
+if(!r)break;
+const g=toInt(r.gained);
+sum+=g;
+if(!r.hadErr||g>0)ok++;
+
+if(r.hit500){
+err500Streak++;
+if(C.stopOn500&&err500Streak>=2){
+el.textContent+="🛑 Stopped: Repeated HTTP 500 from server.\n";
+break;
+}
+}else{
+err500Streak=0;
+}
+
+if(g===0){
+el.textContent+=`• Round #${round}: +0 coins (Bal: ${toInt(r.now).toLocaleString()})\n`;
+if(!keepZero){
+el.textContent+="🛑 Stopped: 'Continue loop even if 0 coins gained' is OFF.\n";
+break;
+}
+}
+paintClaim();
+if(stopFlag)break;
+const waitMs=r.hit429?Math.max(delay,3500):delay;
+if(r.hit429)el.textContent+=`⏳ Rate-limited (429), backing off ${waitMs}ms…\n`;
+await sleep(waitMs);
+}
+if(stopFlag)el.textContent+="\n⏹ Stopped by user.\n";
+el.textContent+=`\n══ Loop Ended: ${ok}/${round} rounds OK | Total gained: +${sum.toLocaleString()} coins ══\n`;
+el.scrollTop=el.scrollHeight;
+setLoopUI(false,"Idle (Runs until Stop)");
 };
 
 $("bStop").onclick=()=>{stopFlag=true;toast("Stopping loop…")};
 $("bClearLog").onclick=()=>{$("cLog").textContent=""};
 
 const FALLBACK=[
-  ["103","COINRYZEMB_103",339000,"100 MB","7 Days"],
-  ["102","COINRYZE1GB_102",839000,"1 GB","3 Days"],
-  ["105","COINRYZE2GB_105",1182000,"2 GB","3 Days"],
-  ["106","COINRYZE5GB_106",1524000,"5 GB","3 Days"]
+["103","COINRYZEMB_103",339000,"100 MB","7 Days"],
+["102","COINRYZE1GB_102",839000,"1 GB","3 Days"],
+["105","COINRYZE2GB_105",1182000,"2 GB","3 Days"],
+["106","COINRYZE5GB_106",1524000,"5 GB","3 Days"]
 ];
 async function packs(){
-  const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
-  const l=r.data&&r.data.loyalty;
-  if(Array.isArray(l)&&l.length){
-    const o=l.filter(i=>i&&i.id!=null&&i.product_code&&i.price!=null&&i.name).map(i=>{
-      const u=String(i.validity_unit||"Days").toLowerCase();
-      return[String(i.id),i.product_code,num(i.price),String(i.name).trim(),`${i.validity} ${/hour/.test(u)?"Hrs":/month/.test(u)?"Months":"Days"}`];
-    });
-    if(o.length)return o.sort((a,b)=>a[2]-b[2]);
-  }
-  return FALLBACK;
+const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
+const l=r.data&&r.data.loyalty;
+if(Array.isArray(l)&&l.length){
+const o=l.filter(i=>i&&i.id!=null&&i.product_code&&i.price!=null&&i.name).map(i=>{
+const u=String(i.validity_unit||"Days").toLowerCase();
+return[String(i.id),i.product_code,toNum(i.price),String(i.name).trim(),`${i.validity} ${/hour/.test(u)?"Hrs":/month/.test(u)?"Months":"Days"}`];
+});
+if(o.length)return o.sort((a,b)=>a[2]-b[2]);
+}
+return FALLBACK;
 }
 async function loadStore(){
-  $("sList").innerHTML='<div class="card mu">Loading…</div>';
-  const ly=await api("GET","/api/v1/loyalty/profile");
-  if(ly._expired)return expired();
-  if(ly.status=="success"&&ly.data&&ly.data.available_point!=null){S.coins=int(ly.data.available_point);save()}
-  const coins=int(S.coins);
-  $("sBal").innerHTML=`💰 Available: <b>${coins.toLocaleString()}</b> coins`;
-  const list=await packs();
-  $("sList").innerHTML=list.map(p=>{
-    const ok=coins>=p[2];
-    return`<div class="card pack"><div><b>${esc(p[3])}</b> <span class="mu">(${esc(p[4])})</span><div class="mu">${int(p[2]).toLocaleString()} coins</div></div><button class="${ok?"":"s"}" data-id="${esc(p[0])}">${ok?"Buy":"🔒 Need more"}</button></div>`;
-  }).join("");
-  $("sList").querySelectorAll("button").forEach(b=>b.onclick=()=>buy(list.find(p=>p[0]==b.dataset.id),coins));
+$("sList").innerHTML='<div class="card mu">Loading…</div>';
+const ly=await api("GET","/api/v1/loyalty/profile");
+if(ly._expired)return expired();
+if(ly.status==="success"&&ly.data&&ly.data.available_point!=null){S.coins=toInt(ly.data.available_point);save()}
+const coins=toInt(S.coins);
+$("sBal").innerHTML=`💰 Available: <b>${coins.toLocaleString()}</b> coins`;
+const list=await packs();
+$("sList").innerHTML=list.map(p=>{
+const ok=coins>=p[2];
+return`<div class="card pack"><div><b>${esc(p[3])}</b> <span class="mu">(${esc(p[4])})</span><div class="mu">${toInt(p[2]).toLocaleString()} coins</div></div><button class="${ok?"":"s"}" data-id="${esc(p[0])}">${ok?"Buy":"🔒 Need more"}</button></div>`;
+}).join("");
+$("sList").querySelectorAll("button").forEach(b=>{b.onclick=()=>buy(list.find(p=>p[0]===b.dataset.id),coins)});
 }
 async function buy(p,coins){
-  if(coins<p[2])return toast(`Need ${(p[2]-coins).toLocaleString()} more coins`);
-  const q=Math.max(1,int($("qty").value));
-  if(coins<p[2]*q)return toast(`${q}× needs ${(p[2]*q).toLocaleString()} coins`);
-  if(!confirm(`Exchange ${(p[2]*q).toLocaleString()} coins for ${q}× ${p[3]} (${p[4]})?\nBalance after: ${(coins-p[2]*q).toLocaleString()}`))return;
-  let done=0,msg="";
-  for(let i=1;i<=q;i++){
-    toast(`Processing ${i}/${q}…`);
-    const r=await api("POST","/api/v1/purchase-with-coin",{
-      msisdn:nm(S.msisdn),
-      total_amount:p[2],
-      order_info:[{id:int(p[0]),product_owner:"LOYALTY",product_code:p[1],price:p[2],is_auto_renew:false}]
-    });
-    if(r._expired)return expired();
-    msg=r.message||"No response";
-    if(r.status!="success")break;
-    done++;
-    if(i<q)await sleep(1200);
-  }
-  alert(`${done==q?"✅":"⚠️"} ${done}/${q} purchases succeeded.\n${msg}`);
-  loadStore();
+if(!p)return;
+if(coins<p[2])return toast(`Need ${(p[2]-coins).toLocaleString()} more coins`);
+const q=Math.max(1,toInt($("qty").value));
+if(coins<p[2]*q)return toast(`${q}× needs ${(p[2]*q).toLocaleString()} coins`);
+if(!confirm(`Exchange ${(p[2]*q).toLocaleString()} coins for ${q}× ${p[3]} (${p[4]})?\nBalance after: ${(coins-p[2]*q).toLocaleString()}`))return;
+let done=0,msg="";
+for(let i=1;i<=q;i++){
+toast(`Processing ${i}/${q}…`);
+const r=await api("POST","/api/v1/purchase-with-coin",{
+msisdn:nm(S.msisdn),
+total_amount:p[2],
+order_info:[{id:toInt(p[0]),product_owner:"LOYALTY",product_code:p[1],price:p[2],is_auto_renew:false}]
+});
+if(r._expired)return expired();
+msg=r.message||"No response";
+if(r.status!=="success")break;
+done++;
+if(i<q)await sleep(1200);
+}
+alert(`${done===q?"✅":"⚠️"} ${done}/${q} purchases succeeded.\n${msg}`);
+loadStore();
 }
 
 function paintSet(){
-  $("gk").value=C.gamize||"";
-  $("px").value=C.proxy||"";
-  $("aOn").checked=!!C.autoOn;
-  $("aT").value=C.autoT||"00:02";
+$("gk").value=C.gamize||"";
+$("px").value=C.proxy||"";
+$("aOn").checked=!!C.autoOn;
+$("aT").value=C.autoT||"00:02";
 }
 $("bSave").onclick=()=>{
-  C.gamize=$("gk").value.trim();
-  C.proxy=$("px").value.trim();
-  C.autoOn=$("aOn").checked;
-  C.autoT=$("aT").value||"00:02";
-  saveC();
-  toast("Settings saved ✅");
+C.gamize=$("gk").value.trim();
+C.proxy=$("px").value.trim();
+C.autoOn=$("aOn").checked;
+C.autoT=$("aT").value||"00:02";
+saveC();
+toast("Settings saved ✅");
 };
 $("bOut").onclick=()=>{
-  if(confirm("Log out?")){
-    S={device:S.device};
-    save();
-    toast("Logged out");
-    go("login");
-  }
+if(confirm("Log out?")){
+stopFlag=true;
+S={device:S.device};
+save();
+toast("Logged out");
+go("login");
+}
 };
 $("bTest").onclick=async()=>{
-  C.proxy=$("px").value.trim();saveC();
-  toast("Testing connection…");
-  const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
-  toast(r._net?"❌ "+r.message:"✅ Connected to Ryze API");
+C.proxy=$("px").value.trim();saveC();
+toast("Testing connection…");
+const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
+toast(r._net?"❌ "+r.message:"✅ Connected to Ryze API");
 };
 $("bCopy").onclick=async()=>{
-  try{await navigator.clipboard.writeText($("wk").textContent);toast("Worker code copied ✅")}
-  catch(e){toast("Long-press the code to copy")}
+try{await navigator.clipboard.writeText($("wk").textContent);toast("Worker code copied ✅")}
+catch(e){toast("Long-press the code to copy")}
 };
 
 (async function(){
-  if(!S.access){go("login");return}
-  go("home");
-  if(C.autoOn){
-    const n=bst(),[h,m]=(C.autoT||"00:02").split(":").map(Number);
-    if(C.autoDone!=today()&&n.getUTCHours()*60+n.getUTCMinutes()>=h*60+m){
-      C.autoDone=today();saveC();
-      toast("Auto-claim running…");
-      const lines=[];
-      const r=await runClaim(t=>lines.push(t));
-      $("cLog").textContent=lines.join("\n");
-      if(r&&r.gained>0)toast("Auto-claimed +"+r.gained.toLocaleString()+" coins 🎉");
-    }
-  }
+if(!S.access){go("login");return}
+go("home");
+if(C.autoOn){
+const n=bst(),[h,m]=(C.autoT||"00:02").split(":").map(Number);
+if(C.autoDone!==today()&&n.getUTCHours()*60+n.getUTCMinutes()>=h*60+m){
+C.autoDone=today();saveC();
+toast("Auto-claim running…");
+const lines=[];
+const r=await runClaim(t=>lines.push(t));
+$("cLog").textContent=lines.join("\n");
+if(r&&r.gained>0)toast("Auto-claimed +"+r.gained.toLocaleString()+" coins 🎉");
+}
+}
 })();
 </script>
 </body>

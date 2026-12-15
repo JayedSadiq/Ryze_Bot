@@ -2,30 +2,36 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Ryze Hub</title>
+<title>Ryze Hub Pro</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{--bg:#f4f5f9;--card:#fff;--tx:#14161f;--mu:#6b7180;--ac:#6c4cf5;--ok:#17a34a;--er:#dc2626;--bd:#e3e5ee;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#0e0f14;--card:#181a22;--tx:#eceef6;--mu:#8e94a6;--ac:#8b73ff;--ok:#34d17a;--er:#ff6b6b;--bd:#2a2d3a;color-scheme:dark}}
+:root{--bg:#f4f5f9;--card:#fff;--tx:#14161f;--mu:#6b7180;--ac:#6c4cf5;--ok:#17a34a;--er:#dc2626;--wa:#d97706;--bd:#e3e5ee;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0f14;--card:#181a22;--tx:#eceef6;--mu:#8e94a6;--ac:#8b73ff;--ok:#34d17a;--er:#ff6b6b;--wa:#fbbf24;--bd:#2a2d3a;color-scheme:dark}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(70px + env(safe-area-inset-bottom))}
-main{max-width:520px;margin:0 auto;padding:14px}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 calc(74px + env(safe-area-inset-bottom))}
+main{max-width:540px;margin:0 auto;padding:14px}
 h1{font-size:20px;margin:4px 0 12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--bd)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd)}
 .row:last-child{border:0}.row span:first-child{color:var(--mu)}.row b{text-align:right;word-break:break-all}
-input{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:16px;margin:6px 0}
-button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 14px;background:var(--ac);color:#fff;width:100%;margin:5px 0}
-button.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}button.d{background:var(--er)}button:disabled{opacity:.5}
+input,select{width:100%;padding:11px 12px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-size:15px;margin:5px 0}
+input[type="checkbox"]{width:auto;margin:0;transform:scale(1.15)}
+button{font:inherit;font-weight:600;border:0;border-radius:12px;padding:12px 14px;background:var(--ac);color:#fff;width:100%;margin:5px 0;cursor:pointer}
+button.s{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
+button.d{background:var(--er)}
+button.ok{background:var(--ok)}
+button:disabled{opacity:.48;cursor:not-allowed}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom)}
-nav a{flex:1;text-align:center;padding:10px 0;color:var(--mu);font-size:12px;text-decoration:none}
+.three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom);z-index:10}
+nav a{flex:1;text-align:center;padding:10px 0;color:var(--mu);font-size:12px;text-decoration:none;cursor:pointer}
 nav a.on{color:var(--ac);font-weight:700}nav a i{display:block;font-style:normal;font-size:20px}
-pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,monospace;margin:0}
+pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;margin:0;max-height:320px;overflow:auto}
 .big{font-size:30px;font-weight:800}.mu{color:var(--mu);font-size:13px}
 .pack{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.pack button{width:auto;min-width:92px}
-#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:90%;text-align:center}
+.pack button{width:auto;min-width:96px}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(139,115,255,.15);color:var(--ac)}
+#toast{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:.25s;pointer-events:none;max-width:92%;text-align:center;z-index:30}
 #toast.on{opacity:1}
 .hide{display:none!important}
 </style>
@@ -36,8 +42,8 @@ pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,monosp
   <h1>📱 Ryze Hub — Login</h1>
   <div class="card">
     <div id="l1">
-      <div class="mu">Your 11-digit Ryze number (e.g. 019xxxxxxxx)</div>
-      <input id="ph" type="tel" inputmode="numeric" placeholder="019xxxxxxxx">
+      <div class="mu">Your 11-digit Ryze number (e.g. 014xxxxxxxx)</div>
+      <input id="ph" type="tel" inputmode="numeric" placeholder="014xxxxxxxx">
       <button id="bSend">Send OTP</button>
     </div>
     <div id="l2" class="hide">
@@ -47,51 +53,102 @@ pre{white-space:pre-wrap;word-break:break-word;font:13px/1.5 ui-monospace,monosp
       <button class="s" id="bBack">Change number</button>
     </div>
   </div>
-  <div class="card mu">First time? Open <b>Settings</b> after login (or tap below) to add your Gamize API key and, if needed, a CORS proxy.</div>
+  <div class="card mu">Gamize API key &amp; Cloudflare Worker proxy are pre-configured in Settings. Check or update anytime.</div>
   <button class="s" onclick="go('settings')">⚙️ Settings</button>
 </section>
 
 <section id="v-home" class="hide">
   <h1>📊 Balance &amp; Usage</h1>
-  <div class="card"><div class="mu">Ryze Coins</div><div class="big" id="hCoins">—</div><div class="mu" id="hSlab"></div></div>
+  <div class="card">
+    <div class="mu">Ryze Coins</div>
+    <div class="big" id="hCoins">—</div>
+    <div class="mu" id="hSlab"></div>
+  </div>
   <div class="card" id="hInfo"></div>
-  <button id="bRef">🔄 Refresh</button>
+  <button id="bRef">🔄 Refresh Balance</button>
 </section>
 
 <section id="v-claim" class="hide">
-  <h1>🎁 Daily Rewards &amp; Spins</h1>
-  <div class="card"><div class="row"><span>Streak</span><b id="cStreak">0 days</b></div><div class="row"><span>Earned via this page</span><b id="cTotal">0</b></div><div class="row"><span>Last claim</span><b id="cLast">—</b></div></div>
-  <button id="bClaim">🎁 Claim Now</button>
-  <div class="two"><input id="nClaim" type="number" min="1" max="20" value="10" inputmode="numeric"><button id="bClaim10" class="s">⚡ Claim ×N</button></div>
-  <div class="mu" style="margin-bottom:8px">Runs N claim rounds one after another. Each round asks the server what is still available, so extra rounds only pay out if rewards remain.</div>
-  <div class="card"><pre id="cLog">Tap “Claim Now”.</pre></div>
+  <h1>🎁 Daily Rewards &amp; Spins <span class="pill">PRO LOOP</span></h1>
+  <div class="card">
+    <div class="row"><span>Streak</span><b id="cStreak">0 days</b></div>
+    <div class="row"><span>Earned via this page</span><b id="cTotal">0</b></div>
+    <div class="row"><span>Last claim</span><b id="cLast">—</b></div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <span>Ignore spin count / force reward flow</span>
+      <input id="fForce" type="checkbox">
+    </div>
+    <div class="row">
+      <span>Continue loop even if 0 coins gained</span>
+      <input id="fKeep" type="checkbox" checked>
+    </div>
+    <div class="row">
+      <span>Verbose debug logs</span>
+      <input id="fDbg" type="checkbox" checked>
+    </div>
+    <div class="two" style="margin-top:8px">
+      <div>
+        <div class="mu">Loop rounds (1–100)</div>
+        <input id="nClaim" type="number" min="1" max="100" value="15" inputmode="numeric">
+      </div>
+      <div>
+        <div class="mu">Delay per round (ms)</div>
+        <input id="dMs" type="number" min="200" max="10000" step="100" value="900" inputmode="numeric">
+      </div>
+    </div>
+    <button id="bClaim">🎁 Single Claim</button>
+    <div class="two">
+      <button id="bClaimLoop" class="s">⚡ Run Loop ×N</button>
+      <button id="bStop" class="d" disabled>⏹ Stop Loop</button>
+    </div>
+  </div>
+
+  <div class="mu" style="margin-bottom:8px">Note: Server-side admin limits or daily caps still apply on Ryze/Gamize servers. Force mode tests whether <code>displayed → played → rewardwon</code> still credits coins.</div>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <b>Execution Log</b>
+      <button class="s" id="bClearLog" style="width:auto;padding:5px 10px;margin:0;font-size:12px">Clear</button>
+    </div>
+    <pre id="cLog">Ready. Tap “Single Claim” or “Run Loop ×N”.</pre>
+  </div>
 </section>
 
 <section id="v-store" class="hide">
   <h1>🛒 Coin Store</h1>
   <div class="card mu" id="sBal"></div>
-  <div class="card row" style="align-items:center"><span>Quantity per tap</span><select id="qty" style="padding:8px;border-radius:10px;background:var(--bg);color:var(--tx);border:1px solid var(--bd);font-size:16px"><option>1</option><option>2</option><option>5</option><option>10</option></select></div>
+  <div class="card row">
+    <span>Quantity per tap</span>
+    <select id="qty" style="width:auto;min-width:90px">
+      <option>1</option><option>2</option><option>5</option><option>10</option><option>20</option>
+    </select>
+  </div>
   <div id="sList"></div>
 </section>
 
 <section id="v-settings" class="hide">
   <h1>⚙️ Settings</h1>
   <div class="card">
-    <div class="mu">Gamize API key (needed for spins/streak; same as GAMIZE_API_KEY in your bot)</div>
-    <input id="gk" type="password" placeholder="GAMIZE API key">
-    <div class="mu">CORS proxy prefix (optional — only if requests are blocked)</div>
+    <div class="mu">Gamize API key</div>
+    <input id="gk" type="text" placeholder="GAMIZE API key">
+    <div class="mu">CORS proxy prefix</div>
     <input id="px" type="url" placeholder="https://your-worker.workers.dev/?url=">
-    <button id="bSave">Save settings</button>
-    <button id="bTest" class="s">🔌 Test connection</button>
+    <div class="two">
+      <button id="bSave">Save settings</button>
+      <button id="bTest" class="s">🔌 Test connection</button>
+    </div>
   </div>
   <div class="card">
-    <div class="row"><span>Auto-claim when page opens</span><input id="aOn" type="checkbox" style="width:auto"></div>
+    <div class="row"><span>Auto-claim when page opens</span><input id="aOn" type="checkbox"></div>
     <div class="row"><span>Claim after (BST)</span><input id="aT" type="time" style="width:auto"></div>
-    <div class="mu">A web page can’t run in the background, so this runs a claim the next time you open the page after that time, once per day.</div>
+    <div class="mu">Runs once per day when you open the page after the set BST time.</div>
   </div>
-  <div class="card"><b>Proxy setup (fixes “Network/CORS blocked”)</b>
-    <div class="mu">1) Free Cloudflare account → Workers &amp; Pages → Create Worker. 2) Paste this code, Deploy. 3) Put <code>https://YOUR-NAME.workers.dev/?url=</code> in the proxy field above. It only forwards to the two Ryze hosts.</div>
-    <pre id="wk" style="background:var(--bg);padding:10px;border-radius:10px;margin:8px 0;max-height:160px;overflow:auto">const OK={"ryzeapi.ryze.live":"Ryze-release/android/2.18.0","api.gamize.com":"okhttp/4.12.0"};
+  <div class="card">
+    <b>Cloudflare Worker Proxy Code</b>
+    <div class="mu">Deploy on Cloudflare Workers to bypass CORS and attach mobile User-Agent headers.</div>
+    <pre id="wk" style="background:var(--bg);padding:10px;border-radius:10px;margin:8px 0;max-height:150px">const OK={"ryzeapi.ryze.live":"Ryze-release/android/2.18.0","api.gamize.com":"okhttp/4.12.0"};
 const cors=(h,q)=>{h.set("Access-Control-Allow-Origin","*");h.set("Access-Control-Allow-Methods","*");h.set("Access-Control-Allow-Headers",q.headers.get("Access-Control-Request-Headers")||"*");return h};
 export default{async fetch(q){
  if(q.method==="OPTIONS")return new Response(null,{headers:cors(new Headers(),q)});
@@ -100,23 +157,36 @@ export default{async fetch(q){
  const h=new Headers(q.headers);h.delete("origin");h.delete("referer");h.set("User-Agent",OK[u.hostname]);
  const r=await fetch(u,{method:q.method,headers:h,body:["GET","HEAD"].includes(q.method)?null:q.body});
  return new Response(r.body,{status:r.status,headers:cors(new Headers(r.headers),q)})}};</pre>
-    <button class="s" id="bCopy">Copy worker code</button></div>
+    <button class="s" id="bCopy">Copy worker code</button>
+  </div>
   <button class="d" id="bOut">🚪 Logout</button>
-  <div class="card mu">Tokens and keys are stored only in this browser (localStorage). A third-party CORS proxy would see your tokens, so use your own.</div>
+  <div class="card mu">Session tokens and settings are stored locally in your browser (`localStorage`).</div>
 </section>
 </main>
 
 <nav id="nav" class="hide">
-  <a data-v="home"><i>📊</i>Balance</a><a data-v="claim"><i>🎁</i>Claim</a><a data-v="store"><i>🛒</i>Store</a><a data-v="settings"><i>⚙️</i>Settings</a>
+  <a data-v="home"><i>📊</i>Balance</a>
+  <a data-v="claim"><i>🎁</i>Claim</a>
+  <a data-v="store"><i>🛒</i>Store</a>
+  <a data-v="settings"><i>⚙️</i>Settings</a>
 </nav>
 <div id="toast"></div>
 
 <script>
 const BASE="https://ryzeapi.ryze.live",GAM="https://api.gamize.com";
+const DEF_CFG={
+  gamize:"JpNaECzAU8kM454GEyVd",
+  proxy:"https://ryze-bot-proxy.jayedhasansadik5550.workers.dev/?url=",
+  autoOn:false,
+  autoT:"00:02",
+  forceSpin:false,
+  keepLoop:true,
+  debug:true
+};
 const $=id=>document.getElementById(id);
-const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}};
+const ld=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v&&typeof v==="object"?v:d}catch(e){return d}};
 const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
-let S=ld("ryze_s",{}),C=ld("ryze_c",{});
+let S=ld("ryze_s",{}),C={...DEF_CFG,...ld("ryze_c",{})};
 const save=()=>sv("ryze_s",S),saveC=()=>sv("ryze_c",C);
 const bst=()=>new Date(Date.now()+new Date().getTimezoneOffset()*6e4+6*36e5);
 const today=()=>bst().toISOString().slice(0,10);
@@ -126,6 +196,7 @@ const nm=m=>{let c=String(m||"").replace(/\D/g,"");if(c.startsWith("880"))return
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2800)}
 const px=u=>C.proxy?C.proxy+encodeURIComponent(u):u;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let stopFlag=false;
 
 async function http(method,url,{headers={},params,body}={}){
   if(params)url+="?"+new URLSearchParams(params);
@@ -167,7 +238,10 @@ function go(v){
   ["login","home","claim","store","settings"].forEach(x=>$("v-"+x).classList.toggle("hide",x!=v));
   $("nav").classList.toggle("hide",!S.access);
   document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v));
-  if(v=="home")loadHome();if(v=="claim")paintClaim();if(v=="store")loadStore();if(v=="settings")paintSet();
+  if(v=="home")loadHome();
+  if(v=="claim"){paintClaim();paintClaimOpts()}
+  if(v=="store")loadStore();
+  if(v=="settings")paintSet();
   scrollTo(0,0);
 }
 document.querySelectorAll("nav a").forEach(a=>a.onclick=()=>go(a.dataset.v));
@@ -208,12 +282,36 @@ async function loadHome(){
   if(ly.status=="success"){S.coins=int(ld_.available_point);S.slab=ld_.slab||"Silver";save()}
   $("hCoins").textContent=(S.coins||0).toLocaleString();$("hSlab").textContent=S.slab||"";
   const exp=bi.expire_date||bi.expiry_date||p.expire_date||p.expiry_date||"";
-  $("hInfo").innerHTML=row("SIM",esc(S.msisdn)+" · "+esc(p.package_name||"Ryze Prepaid"))+row("Main balance",num(rb.mobile_balance).toFixed(2)+" BDT")+row("Internet",data)+row("Voice",int(rb.voice_balance)+" min")+row("SMS",int(rb.sms_balance))+(exp?row("Validity",esc(exp)):"")+(me.status!="success"?row("Note",esc(me.message||"Could not load /me")):"");
+  $("hInfo").innerHTML=
+    row("SIM",esc(S.msisdn)+" · "+esc(p.package_name||"Ryze Prepaid"))+
+    row("Main balance",num(rb.mobile_balance).toFixed(2)+" BDT")+
+    row("Internet",data)+
+    row("Voice",int(rb.voice_balance)+" min")+
+    row("SMS",int(rb.sms_balance))+
+    (exp?row("Validity",esc(exp)):"")+
+    (me.status!="success"?row("Note",esc(me.message||"Could not load /me")):"");
 }
 $("bRef").onclick=loadHome;
 
 /* ---------- claim ---------- */
-function paintClaim(){$("cStreak").textContent=(C.streak||0)+" days";$("cTotal").textContent=(C.total||0).toLocaleString();$("cLast").textContent=C.lastDate||"—"}
+function paintClaim(){
+  $("cStreak").textContent=(C.streak||0)+" days";
+  $("cTotal").textContent=(C.total||0).toLocaleString();
+  $("cLast").textContent=C.lastDate||"—";
+}
+function paintClaimOpts(){
+  $("fForce").checked=!!C.forceSpin;
+  $("fKeep").checked=C.keepLoop!==false;
+  $("fDbg").checked=C.debug!==false;
+}
+function syncClaimOpts(){
+  C.forceSpin=$("fForce").checked;
+  C.keepLoop=$("fKeep").checked;
+  C.debug=$("fDbg").checked;
+  saveC();
+}
+$("fForce").onchange=$("fKeep").onchange=$("fDbg").onchange=syncClaimOpts;
+
 async function gam(path,method,tok,params,body){
   if(!C.gamize)return{error:"Gamize API key not set (Settings)"};
   const h={"Content-Type":"application/json","Accept":"application/json","X-Gamification-API-Key":C.gamize,"X-Gamification-Identifier-Key":String(tok)};
@@ -221,95 +319,236 @@ async function gam(path,method,tok,params,body){
   if(r.status=="error"&&r.message)r.error=r.error||r.message;
   return r;
 }
+
 async function doClaim(log){
-  let gained=0,hadErr=false,errs=[],camp=false;const before=int(S.coins);
+  let gained=0,hadErr=false,errs=[],camp=false;
+  const before=int(S.coins);
+  const force=!!C.forceSpin;
+  const dbg=C.debug!==false;
+
   const ck=await api("GET","/api/v1/campaigns/daily-checkin-gamification");
   if(ck._expired)return{expired:1};
   const cd=ck.data||{};
-  if(ck.status=="success"&&cd){const dd=cd.daily_checkin_gamification_data||cd;log(`📅 Daily check-in: ${int(dd.current_checkin_count)}/${int(dd.target_checkin_count)||7}`)}
-  else{hadErr=true;errs.push("checkin: "+(ck.message||"failed"))}
+  if(ck.status=="success"&&cd){
+    const dd=cd.daily_checkin_gamification_data||cd;
+    log(`📅 Check-in: ${int(dd.current_checkin_count)}/${int(dd.target_checkin_count)||7}`);
+  }else{
+    hadErr=true;
+    errs.push("checkin: "+(ck.message||"failed"));
+    if(dbg)log("⚠️ Check-in err: "+(ck.message||"failed"));
+  }
+
   const tr=await api("GET","/api/v1/tps/partner-tokens/onmobile-gamification");
   const tok=tr.status=="success"?(tr.data||{}).token:null;
   const rules=["Slot150K","Jackpot15K"];
-  for(const k of["daily_games_data","milestone_game_data"]){const g=cd[k];if(g&&g.rule_name&&!rules.includes(g.rule_name)&&g.rule_name!="Pool"&&g.game_type!="mini_game")rules.push(g.rule_name)}
-  if(!tok){hadErr=true;errs.push("partner token: "+(tr.message||"missing"));log("⚠️ Gamification token not found")}
-  else{
+  for(const k of["daily_games_data","milestone_game_data"]){
+    const g=cd[k];
+    if(g&&g.rule_name&&!rules.includes(g.rule_name)&&g.rule_name!="Pool"&&g.game_type!="mini_game")rules.push(g.rule_name);
+  }
+
+  if(!tok){
+    hadErr=true;
+    errs.push("partner token: "+(tr.message||"missing"));
+    log("⚠️ Gamification token not found");
+  }else{
     const st=await gam("/GamificationUserService/reward/get/daily/streak/reward","GET",tok,{ruleName:"daily_streak",rewardWon:"true",lang:"en"});
-    if(!st.error){const s=String(st.status||"").toLowerCase(),m=st.message||st.status;
-      if(!["failed","failure","error"].includes(s)&&(st.rewardWon||st.isRewarded||/success/i.test(m))){const c=int(st.coins);gained+=c;log(`🔥 Daily streak claimed (+${c.toLocaleString()})`)}
-      else if(m&&String(m).toLowerCase()!="none")log("ℹ️ Streak: "+m)}
-    else log("ℹ️ Streak: "+st.error);
+    if(!st.error){
+      const s=String(st.status||"").toLowerCase(),m=st.message||st.status||"";
+      if(!["failed","failure","error"].includes(s)&&(st.rewardWon||st.isRewarded||/success/i.test(m))){
+        const c=int(st.coins);gained+=c;
+        log(`🔥 Streak claimed (+${c.toLocaleString()})`);
+      }else if(dbg&&m&&String(m).toLowerCase()!="none"){
+        log("ℹ️ Streak: "+m);
+      }
+    }else if(dbg){
+      log("ℹ️ Streak err: "+st.error);
+    }
+
     for(const rule of rules){
+      if(stopFlag)break;
       const rr=await gam("/GamificationUserService/reward/get/rule/reward","GET",tok,{ruleName:rule,lang:"en"});
-      if(rr.error||!rr.widget){hadErr=true;errs.push(rule+": "+(rr.error||"invalid response"));continue}
-      const w=rr.widget||{};if(!w.display||int(w.noOfSpinsLeft)<=0)continue;
+      if(rr.error||!rr.widget){
+        hadErr=true;
+        errs.push(rule+": "+(rr.error||"invalid response"));
+        if(dbg)log(`⚠️ ${rule}: ${rr.error||"no widget"}`);
+        continue;
+      }
+      const w=rr.widget||{};
+      const spinsLeft=int(w.noOfSpinsLeft);
+      if(!force&&(!w.display||spinsLeft<=0)){
+        if(dbg)log(`• ${rule}: spinsLeft=${spinsLeft}, display=${!!w.display} (skipped)`);
+        continue;
+      }
       const sp=w.spinWheel||w.games||{};
-      if(!w.spinWheel&&int(sp.coins)<=0&&int(sp.pointsWon)<=0)continue;
-      const tid=String(sp.id||""),rid=String(sp.ruleId||rule),oid=String(sp.offerId||""),ty=sp.type==null?2:sp.type,rc=int(sp.coins);
+      const tid=String(sp.id||""),rid=String(sp.ruleId||rule),oid=String(sp.offerId||""),ty=sp.type==null?2:sp.type,rc=int(sp.coins||sp.pointsWon);
+      if(!force&&!w.spinWheel&&int(sp.coins)<=0&&int(sp.pointsWon)<=0){
+        if(dbg)log(`• ${rule}: no prize payload (skipped)`);
+        continue;
+      }
+
       const dp=await gam("/GamificationUserService/usertransaction/activity/displayed","POST",tok,null,{templateId:tid,ruleId:rid,offerId:oid,type:ty,sessionId:w.sessionId||""});
       const aid=String((dp.UserTransaction||{}).id||dp.id||"");
-      if(dp.error||!aid){hadErr=true;errs.push(rule+" displayed: "+(dp.error||"no id"));continue}
+      if(dp.error||!aid){
+        hadErr=true;
+        errs.push(rule+" displayed: "+(dp.error||"no id"));
+        if(dbg)log(`⚠️ ${rule} displayed failed: ${dp.error||"no id"}`);
+        continue;
+      }
+
       const pl=await gam("/GamificationUserService/usertransaction/activity/played","POST",tok,null,{id:aid,templateId:tid,ruleId:rid,offerId:oid,type:ty});
-      if(pl.error){hadErr=true;errs.push(rule+" played: "+pl.error);continue}
-      const wn=await gam("/GamificationUserService/usertransaction/activity/rewardwon","POST",tok,null,{id:aid,offerId:oid,orgId:String(sp.orgId||"214"),ruleId:rid,templateId:tid,type:ty,text:sp.winingText||"win",winStatus:sp.winStatus==null?true:sp.winStatus,rewardType:sp.rewardType==null?3:sp.rewardType,voucherCode:sp.voucher||"",coins:rc,points:int(sp.pointsWon||sp.points),result:sp.result||0});
+      if(pl.error){
+        hadErr=true;
+        errs.push(rule+" played: "+pl.error);
+        if(dbg)log(`⚠️ ${rule} played failed: ${pl.error}`);
+        continue;
+      }
+
+      const wn=await gam("/GamificationUserService/usertransaction/activity/rewardwon","POST",tok,null,{
+        id:aid,offerId:oid,orgId:String(sp.orgId||"214"),ruleId:rid,templateId:tid,type:ty,
+        text:sp.winingText||"win",winStatus:sp.winStatus==null?true:sp.winStatus,
+        rewardType:sp.rewardType==null?3:sp.rewardType,voucherCode:sp.voucher||"",
+        coins:rc,points:int(sp.pointsWon||sp.points),result:sp.result||0
+      });
       const ws=String(wn.status||"").toLowerCase();
-      if(!wn.error&&!["failed","failure","error"].includes(ws)){const m=wn.message||wn.status||(wn.winStatus?"Success":"");log(`🎡 Spin (${rule}): ${m} (+${rc.toLocaleString()})`);if(/success/i.test(m)||wn.winStatus)gained+=rc}
-      else{hadErr=true;errs.push(rule+" rewardwon: "+(wn.error||wn.message||ws))}
-      await sleep(600);
+      const m=wn.message||wn.status||(wn.winStatus?"Success":"");
+      if(!wn.error&&!["failed","failure","error"].includes(ws)){
+        const wonAmt=int(wn.coins||rc);
+        if(/success/i.test(m)||wn.winStatus){gained+=wonAmt}
+        log(`🎡 ${rule}: ${m||"OK"} (+${wonAmt.toLocaleString()})`);
+      }else{
+        hadErr=true;
+        errs.push(rule+" rewardwon: "+(wn.error||m||ws));
+        if(dbg)log(`⚠️ ${rule} rewardwon: ${wn.error||m||ws}`);
+      }
+      await sleep(500);
     }
   }
+
   for(const mod of["refer-and-earn","rne-milestone"]){
+    if(stopFlag)break;
     const tc=await api("GET","/api/v1/campaigns/targeted-campaigns/modality/"+mod);
-    const td=tc.data||{};const list=td.campaigns||td.milestones||[];
-    if(tc.status=="success"&&Array.isArray(list))for(const c of list){
-      if(!c||num(c.progress)<100)continue;
-      const pl={campaign_code:c.campaign_code,reward_code:c.reward_code||"coin",msisdn:nm(S.msisdn),product_code:c.product_code,product_id:c.product_id,slab_id:c.slab_id};
-      Object.keys(pl).forEach(k=>pl[k]==null&&delete pl[k]);
-      const cl=await api("POST","/api/v1/campaigns/targeted-campaigns/reward/claim?modality="+mod,pl);
-      if(cl.status=="success"){camp=true;const cc=int((cl.data||{}).coins||c.reward_amount||c.coins);gained+=cc;log(`🎁 Campaign ${c.campaign_code}: claimed`)}
+    const td=tc.data||{};
+    const list=td.campaigns||td.milestones||[];
+    if(tc.status=="success"&&Array.isArray(list)){
+      for(const c of list){
+        if(!c||num(c.progress)<100)continue;
+        const payload={campaign_code:c.campaign_code,reward_code:c.reward_code||"coin",msisdn:nm(S.msisdn),product_code:c.product_code,product_id:c.product_id,slab_id:c.slab_id};
+        Object.keys(payload).forEach(k=>payload[k]==null&&delete payload[k]);
+        const cl=await api("POST","/api/v1/campaigns/targeted-campaigns/reward/claim?modality="+mod,payload);
+        if(cl.status=="success"){
+          camp=true;
+          const cc=int((cl.data||{}).coins||c.reward_amount||c.coins);
+          gained+=cc;
+          log(`🎁 Campaign ${c.campaign_code}: claimed (+${cc.toLocaleString()})`);
+        }
+      }
     }
   }
-  const ly=await api("GET","/api/v1/loyalty/profile");let now=before+gained;
-  if(ly.status=="success"&&ly.data){now=int(ly.data.available_point);S.slab=ly.data.slab||S.slab;if(camp&&gained==0&&now>before&&before>0)gained=now-before}
+
+  const ly=await api("GET","/api/v1/loyalty/profile");
+  let now=before+gained;
+  if(ly.status=="success"&&ly.data){
+    now=int(ly.data.available_point);
+    S.slab=ly.data.slab||S.slab;
+    if(now>before){
+      const actualDiff=now-before;
+      if(actualDiff!==gained&&dbg)log(`📊 Server delta: +${actualDiff.toLocaleString()} coins`);
+      if(gained===0||camp)gained=actualDiff;
+    }
+  }
   return{gained,now,hadErr,errs};
 }
-async function runClaim(logFn){
+
+async function runClaim(logFn,{quietZero=false}={}){
   const r=await doClaim(logFn);
   if(r.expired)return expired(),null;
-  if(r.hadErr&&r.gained==0){logFn("⚠️ Temporary error: "+(r.errs[0]||"").slice(0,120)+"\nYour coins are safe, try again in 1–2 min.");return r}
+  if(r.hadErr&&r.gained==0){
+    logFn("⚠️ Response/Limit info: "+(r.errs[0]||"No reward granted"));
+    return r;
+  }
   const t=today(),y=new Date(bst()-864e5).toISOString().slice(0,10);
-  if(C.lastDate!=t)C.streak=C.lastDate==y?(C.streak||0)+1:1;
-  C.lastDate=t;C.total=(C.total||0)+r.gained;S.coins=r.now;saveC();save();
-  logFn(r.gained>0?`\n🎉 Gained +${r.gained.toLocaleString()} coins\n💰 Balance: ${r.now.toLocaleString()}`:`\n✅ Nothing new to claim today.\n💰 Balance: ${r.now.toLocaleString()}`);
+  if(r.gained>0){
+    if(C.lastDate!=t)C.streak=C.lastDate==y?(C.streak||0)+1:1;
+    C.lastDate=t;
+    C.total=(C.total||0)+r.gained;
+  }
+  S.coins=r.now;
+  saveC();save();
+  if(r.gained>0){
+    logFn(`🎉 Gained +${r.gained.toLocaleString()} | 💰 Bal: ${r.now.toLocaleString()}`);
+  }else if(!quietZero){
+    logFn(`✅ No new coins credited in this pass. | 💰 Bal: ${r.now.toLocaleString()}`);
+  }
   return r;
 }
+
 $("bClaim").onclick=async()=>{
-  const b=$("bClaim"),el=$("cLog");b.disabled=true;el.textContent="⏳ Checking check-in, streak & spins…\n";
-  await runClaim(t=>el.textContent+=t+"\n");
-  b.disabled=false;paintClaim();
+  syncClaimOpts();stopFlag=false;
+  const b=$("bClaim"),el=$("cLog");
+  b.disabled=$("bClaimLoop").disabled=true;
+  el.textContent="⏳ Running single claim…\n";
+  await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight});
+  b.disabled=$("bClaimLoop").disabled=false;
+  paintClaim();
 };
 
-$("bClaim10").onclick=async()=>{
-  const n=Math.min(20,Math.max(1,int($("nClaim").value)||10)),b=$("bClaim10"),el=$("cLog");
-  b.disabled=$("bClaim").disabled=true;el.textContent="";let sum=0,ok=0;
+$("bClaimLoop").onclick=async()=>{
+  syncClaimOpts();stopFlag=false;
+  const n=Math.min(100,Math.max(1,int($("nClaim").value)||15));
+  const delay=Math.min(10000,Math.max(200,int($("dMs").value)||900));
+  const keepZero=!!C.keepLoop;
+  const bLoop=$("bClaimLoop"),bSingle=$("bClaim"),bStop=$("bStop"),el=$("cLog");
+
+  bLoop.disabled=bSingle.disabled=true;
+  bStop.disabled=false;
+  el.textContent=`⚡ Starting loop (${n} rounds, ${delay}ms delay, force=${!!C.forceSpin}, keepZero=${keepZero})…\n`;
+
+  let sum=0,ok=0,zeroStreak=0;
   for(let i=1;i<=n;i++){
+    if(stopFlag){el.textContent+="\n⏹ Stopped by user.\n";break}
     el.textContent+=`\n━ Round ${i}/${n} ━\n`;
-    const r=await runClaim(t=>el.textContent+=t+"\n");
+    const r=await runClaim(t=>{el.textContent+=t+"\n";el.scrollTop=el.scrollHeight},{quietZero:true});
     if(!r)break;
-    if(!r.hadErr||r.gained>0)ok++;sum+=r.gained||0;
-    paintClaim();if(i<n)await sleep(1200);
+    const g=int(r.gained);
+    sum+=g;
+    if(!r.hadErr||g>0)ok++;
+    if(g===0){
+      zeroStreak++;
+      el.textContent+=`• Round ${i}: +0 coins (Bal: ${int(r.now).toLocaleString()})\n`;
+      if(!keepZero&&zeroStreak>=3){
+        el.textContent+="🛑 Stopping early: 3 consecutive 0-coin rounds.\n";
+        break;
+      }
+    }else{
+      zeroStreak=0;
+    }
+    paintClaim();
+    if(i<n&&!stopFlag)await sleep(delay);
   }
-  el.textContent+=`\n══ Done: ${ok}/${n} rounds OK, total +${sum.toLocaleString()} coins ══`;
-  b.disabled=$("bClaim").disabled=false;
+  el.textContent+=`\n══ Finished: ${ok}/${n} rounds OK | Total gained: +${sum.toLocaleString()} coins ══\n`;
+  el.scrollTop=el.scrollHeight;
+  bStop.disabled=true;
+  bLoop.disabled=bSingle.disabled=false;
 };
+
+$("bStop").onclick=()=>{stopFlag=true;toast("Stopping loop…")};
+$("bClearLog").onclick=()=>{$("cLog").textContent=""};
 
 /* ---------- store ---------- */
-const FALLBACK=[["103","COINRYZEMB_103",339000,"100 MB","7 Days"],["102","COINRYZE1GB_102",839000,"1 GB","3 Days"],["105","COINRYZE2GB_105",1182000,"2 GB","3 Days"],["106","COINRYZE5GB_106",1524000,"5 GB","3 Days"]];
+const FALLBACK=[
+  ["103","COINRYZEMB_103",339000,"100 MB","7 Days"],
+  ["102","COINRYZE1GB_102",839000,"1 GB","3 Days"],
+  ["105","COINRYZE2GB_105",1182000,"2 GB","3 Days"],
+  ["106","COINRYZE5GB_106",1524000,"5 GB","3 Days"]
+];
 async function packs(){
   const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
   const l=r.data&&r.data.loyalty;
   if(Array.isArray(l)&&l.length){
-    const o=l.filter(i=>i&&i.id!=null&&i.product_code&&i.price!=null&&i.name).map(i=>{const u=String(i.validity_unit||"Days").toLowerCase();return[String(i.id),i.product_code,num(i.price),String(i.name).trim(),`${i.validity} ${/hour/.test(u)?"Hrs":/month/.test(u)?"Months":"Days"}`]});
+    const o=l.filter(i=>i&&i.id!=null&&i.product_code&&i.price!=null&&i.name).map(i=>{
+      const u=String(i.validity_unit||"Days").toLowerCase();
+      return[String(i.id),i.product_code,num(i.price),String(i.name).trim(),`${i.validity} ${/hour/.test(u)?"Hrs":/month/.test(u)?"Months":"Days"}`];
+    });
     if(o.length)return o.sort((a,b)=>a[2]-b[2]);
   }
   return FALLBACK;
@@ -319,9 +558,13 @@ async function loadStore(){
   const ly=await api("GET","/api/v1/loyalty/profile");
   if(ly._expired)return expired();
   if(ly.status=="success"){S.coins=int((ly.data||{}).available_point);save()}
-  const coins=int(S.coins);$("sBal").innerHTML=`💰 Available: <b>${coins.toLocaleString()}</b> coins`;
+  const coins=int(S.coins);
+  $("sBal").innerHTML=`💰 Available: <b>${coins.toLocaleString()}</b> coins`;
   const list=await packs();
-  $("sList").innerHTML=list.map(p=>{const ok=coins>=p[2];return`<div class="card pack"><div><b>${esc(p[3])}</b> <span class="mu">(${esc(p[4])})</span><div class="mu">${int(p[2]).toLocaleString()} coins</div></div><button class="${ok?"":"s"}" data-id="${esc(p[0])}">${ok?"Buy":"🔒 Need more"}</button></div>`}).join("");
+  $("sList").innerHTML=list.map(p=>{
+    const ok=coins>=p[2];
+    return`<div class="card pack"><div><b>${esc(p[3])}</b> <span class="mu">(${esc(p[4])})</span><div class="mu">${int(p[2]).toLocaleString()} coins</div></div><button class="${ok?"":"s"}" data-id="${esc(p[0])}">${ok?"Buy":"🔒 Need more"}</button></div>`;
+  }).join("");
   $("sList").querySelectorAll("button").forEach(b=>b.onclick=()=>buy(list.find(p=>p[0]==b.dataset.id),coins));
 }
 async function buy(p,coins){
@@ -332,27 +575,54 @@ async function buy(p,coins){
   let done=0,msg="";
   for(let i=1;i<=q;i++){
     toast(`Processing ${i}/${q}…`);
-    const r=await api("POST","/api/v1/purchase-with-coin",{msisdn:nm(S.msisdn),total_amount:p[2],order_info:[{id:int(p[0]),product_owner:"LOYALTY",product_code:p[1],price:p[2],is_auto_renew:false}]});
+    const r=await api("POST","/api/v1/purchase-with-coin",{
+      msisdn:nm(S.msisdn),
+      total_amount:p[2],
+      order_info:[{id:int(p[0]),product_owner:"LOYALTY",product_code:p[1],price:p[2],is_auto_renew:false}]
+    });
     if(r._expired)return expired();
     msg=r.message||"No response";
     if(r.status!="success")break;
-    done++;if(i<q)await sleep(1500);
+    done++;
+    if(i<q)await sleep(1200);
   }
   alert(`${done==q?"✅":"⚠️"} ${done}/${q} purchases succeeded.\n${msg}`);
   loadStore();
 }
 
 /* ---------- settings ---------- */
-function paintSet(){$("gk").value=C.gamize||"";$("px").value=C.proxy||"";$("aOn").checked=!!C.autoOn;$("aT").value=C.autoT||"00:02"}
-$("bSave").onclick=()=>{C.gamize=$("gk").value.trim();C.proxy=$("px").value.trim();C.autoOn=$("aOn").checked;C.autoT=$("aT").value||"00:02";saveC();toast("Saved ✅")};
-$("bOut").onclick=()=>{if(confirm("Log out?")){S={device:S.device};save();toast("Logged out");go("login")}};
-
+function paintSet(){
+  $("gk").value=C.gamize||"";
+  $("px").value=C.proxy||"";
+  $("aOn").checked=!!C.autoOn;
+  $("aT").value=C.autoT||"00:02";
+}
+$("bSave").onclick=()=>{
+  C.gamize=$("gk").value.trim();
+  C.proxy=$("px").value.trim();
+  C.autoOn=$("aOn").checked;
+  C.autoT=$("aT").value||"00:02";
+  saveC();
+  toast("Settings saved ✅");
+};
+$("bOut").onclick=()=>{
+  if(confirm("Log out?")){
+    S={device:S.device};
+    save();
+    toast("Logged out");
+    go("login");
+  }
+};
 $("bTest").onclick=async()=>{
-  C.proxy=$("px").value.trim();saveC();toast("Testing…");
+  C.proxy=$("px").value.trim();saveC();
+  toast("Testing connection…");
   const r=await http("GET",BASE+"/api/v1/products",{headers:rh(false)});
   toast(r._net?"❌ "+r.message:"✅ Connected to Ryze API");
 };
-$("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("wk").textContent);toast("Copied ✅")}catch(e){toast("Long-press the code to copy")}};
+$("bCopy").onclick=async()=>{
+  try{await navigator.clipboard.writeText($("wk").textContent);toast("Worker code copied ✅")}
+  catch(e){toast("Long-press the code to copy")}
+};
 
 /* ---------- boot ---------- */
 (async function(){
@@ -361,8 +631,10 @@ $("bCopy").onclick=async()=>{try{await navigator.clipboard.writeText($("wk").tex
   if(C.autoOn){
     const n=bst(),[h,m]=(C.autoT||"00:02").split(":").map(Number);
     if(C.autoDone!=today()&&n.getUTCHours()*60+n.getUTCMinutes()>=h*60+m){
-      C.autoDone=today();saveC();toast("Auto-claim running…");
-      const lines=[];const r=await runClaim(t=>lines.push(t));
+      C.autoDone=today();saveC();
+      toast("Auto-claim running…");
+      const lines=[];
+      const r=await runClaim(t=>lines.push(t));
       $("cLog").textContent=lines.join("\n");
       if(r&&r.gained>0)toast("Auto-claimed +"+r.gained.toLocaleString()+" coins 🎉");
     }
